@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mrunal Ugemuge · Cloud &amp; DevOps</title>
+<meta name="claude:search" content="A personal portfolio website for a DevOps and cloud engineer. Visitors explore an interactive cloud architecture diagram where clicking each component reveals the work done there, then read impact figures, work experience, case studies, projects, technical articles, certifications and contact links. It looks like a newspaper's leader page with slate panels, red accents and serif headlines. Also called a resume site, engineering portfolio or personal homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a senior engineer's case file — specific, measured, every number from the resume.
+   IDEA: the page is a cloud architecture review; the hero IS the production diagram Mrunal runs.
+   PICTURE: interactive AWS/Azure architecture (DNS → WAF/ALB → EKS/AKS ← GitOps, RDS → DR, observability); click a box to see the work.
+   COLOUR and TYPE: white, ink #121212, red #e3120b tab/accent, slate #2e6f8e fields, pale #e3ecf0 panels; night #10191e. Source Serif 4 + Inter.
+   LAYOUT: red tab top-left, full-width headline, diagram + detail panel, rule-divided panels on one baseline. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e9eef0);--mut:light-dark(#4d5a60,#9fb0b8);--red:#e3120b;--sl:#2e6f8e;--pa:light-dark(#e3ecf0,#16242b);--line:light-dark(#c9d6dc,#284049);--node:light-dark(#fff,#0f1d23)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,46px)}h3{font-size:21px;line-height:1.2}
+a{color:inherit}.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.kick{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:14px;padding:4px 12px;margin-bottom:14px}
+.sub{color:var(--mut);max-width:62ch;margin:10px 0 0}
+html{scroll-padding-top:70px;scroll-behavior:smooth}:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;padding:0 max(5vw,16px)}
+@media(max-width:640px){nav .links{margin-left:0;width:100%;border-top:1px solid var(--line)}nav .links a{min-height:44px}nav .me{min-height:48px}}
+nav .me{font:700 19px "Source Serif 4",serif;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:10px;min-height:56px}
+nav .me i{width:12px;height:22px;background:var(--red);display:inline-block}
+nav .links{display:flex;gap:18px;margin-left:auto}
+nav .links a{text-decoration:none;font-size:15px;font-weight:500;color:var(--mut);min-height:56px;display:flex;align-items:center;white-space:nowrap}
+nav .links a:hover{color:var(--ink)}
+</style>
+<nav><div class="wrap">
+  <a class="me" href="#top"><i></i>Mrunal Ugemuge</a>
+  <div class="links scroll">
+    <a href="#experience">Experience</a><a href="#cases">Work</a><a href="#projects">Projects</a><a href="#writing">Writing</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  </div>
+</div></nav>
+
+<style>
+.hero{background:var(--pa)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:28px}
+.hero h1{font-size:clamp(38px,5.6vw,64px)}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--mut);font-size:15px;margin-top:14px}
+.hero .meta b{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;font-weight:600;text-decoration:none;border:2px solid var(--ink);white-space:nowrap}
+.btn.p{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+.arch{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);background:var(--bg);border:1px solid var(--line)}
+.fig{position:relative;min-height:430px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg g.n{cursor:pointer}.fig svg g.n:focus{outline:none}
+.panel{border-left:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:10px}
+.panel .lab{font-size:13px;font-weight:600;color:var(--red)}
+.panel ul{margin:0;padding-left:18px;color:var(--mut);font-size:15px}
+.panel li{margin-bottom:6px}
+.hint{font-size:13px;color:var(--mut);margin-top:auto}
+@media(max-width:860px){.hero .top,.arch{grid-template-columns:minmax(0,1fr)}.panel{border-left:0;border-top:1px solid var(--line)}.fig{min-height:600px}}
+</style>
+<header class="band hero" id="top"><div class="wrap">
+  <div class="top">
+    <div>
+      <span class="kick">DevOps &amp; Cloud Engineer</span>
+      <h1>I keep production fast, safe and cheap on AWS and Azure.</h1>
+      <div class="meta"><span><b>AWS Certified</b> Solutions Architect – Associate</span><span><b>2.4+ years</b> in production</span><span>Pune, India</span></div>
+    </div>
+    <div>
+      <p class="sub" style="margin:0 0 16px">Kubernetes (EKS/AKS), Terraform, Helm and GitOps across multi-account, multi-region environments, with CI/CD, observability, DR and cost optimisation.</p>
+      <div class="cta">
+        <a class="btn p" href="#contact">Get in touch</a>
+        <a class="btn" href="https://www.linkedin.com/in/mrunal-ugemuge/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/Mrunal00712" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </div>
+  <div class="arch">
+    <div class="fig"><svg id="dia" role="group" aria-label="Architecture I build and operate. Select a component to see the work behind it."></svg></div>
+    <div class="panel" aria-live="polite" id="panel"></div>
+  </div>
+</div></header>
+
+<style>
+.impact{background:var(--sl);color:#fff}
+.impact .wrap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0}
+.imp{padding:6px 18px;border-left:1px solid rgba(255,255,255,.3)}
+.imp:first-child{border-left:0;padding-left:0}
+.imp b{display:block;font:700 clamp(34px,4vw,48px)/1 "Source Serif 4",serif;white-space:nowrap}
+.imp span{font-size:14px;opacity:.9;display:block;margin-top:8px}
+@media(max-width:900px){.impact .wrap{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:24px}.imp:nth-child(4){border-left:0;padding-left:0}}
+@media(max-width:520px){.impact .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.imp{border-left:0;padding-left:0}}
+</style>
+<section class="band impact" aria-label="Impact"><div class="wrap" id="imp"></div></section>
+
+<style>
+.exp .head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:end;border-bottom:3px solid var(--ink);padding-bottom:16px;margin-top:20px}
+.exp .co{font:700 24px "Source Serif 4",serif}
+.exp .dt{color:var(--mut);font-weight:500;white-space:nowrap}
+.pillars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.pil{border-bottom:1px solid var(--line);padding:22px 0}
+.pil ul{margin:10px 0 0;padding-left:18px;color:var(--mut)}
+.pil li{margin-bottom:8px}
+.pil li strong{color:var(--ink);font-weight:600}
+@media(max-width:760px){.pillars{grid-template-columns:minmax(0,1fr)}.exp .head{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band exp" id="experience"><div class="wrap">
+  <span class="kick">Experience</span>
+  <h2>Cloud and DevOps Engineer</h2>
+  <div class="head"><div><div class="co">Harrier Information Systems Pvt. Ltd.</div><div style="color:var(--mut)">Pune, India · multiple client environments incl. a financial-services client</div></div><div class="dt">Aug 2024 – Present</div></div>
+  <div class="pillars" id="pillars"></div>
+</div></section>
+
+<style>
+.cases{background:var(--pa)}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
+.case{background:var(--bg);border-top:4px solid var(--sl);padding:24px;display:flex;flex-direction:column;gap:10px}
+.case.big{grid-column:1/-1;border-top-color:var(--red);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 36px}
+.case .tg{font-size:13px;font-weight:600;color:var(--sl)}
+.case.big .tg{color:var(--red)}
+.case p{margin:0;color:var(--mut)}
+.case dl{margin:0;display:grid;gap:10px}
+.case dt{font-weight:600;font-size:14px}.case dd{margin:0;color:var(--mut);font-size:15px}
+.case a.rd{font-weight:600;text-decoration:none;color:var(--red);margin-top:auto;min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:760px){.cgrid,.case.big{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band cases" id="cases"><div class="wrap">
+  <span class="kick">Featured work</span>
+  <h2>Production work, start to finish</h2>
+  <p class="sub">What the problem was, what I built and what changed.</p>
+  <div class="cgrid" id="cgrid"></div>
+</div></section>
+
+<style>
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{font:600 14px Inter,sans-serif;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:0 32px;margin-top:24px}
+.pr{border-top:1px solid var(--line);padding:20px 0;display:flex;flex-direction:column;gap:8px}
+.pr .k{font-size:13px;font-weight:600;color:var(--sl)}
+.pr p{margin:0;color:var(--mut);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;padding:2px 9px;background:var(--pa);white-space:nowrap}
+.pr a{font-weight:600;font-size:15px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;overflow-wrap:anywhere}
+.pr a:hover{color:var(--red)}
+</style>
+<section class="band" id="projects"><div class="wrap">
+  <div class="ph">
+    <div><span class="kick">Projects &amp; labs</span><h2>Built to learn it properly</h2></div>
+    <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+  </div>
+  <div class="pgrid" id="pgrid"></div>
+</div></section>
+
+<style>
+.writing{background:var(--sl);color:#fff}
+.writing .sub{color:rgba(255,255,255,.85)}
+.wl{margin-top:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.wl a{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid rgba(255,255,255,.3);text-decoration:none}
+.wl a:hover .t{text-decoration:underline;text-underline-offset:3px}
+.wl .d{font-size:14px;opacity:.8;white-space:nowrap}
+.wl .t{font:600 19px/1.3 "Source Serif 4",serif}
+.wl .x{display:block;font:14px Inter,sans-serif;opacity:.85;margin-top:4px}
+@media(max-width:760px){.wl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band writing" id="writing"><div class="wrap">
+  <span class="kick">Writing on Medium</span>
+  <h2>I write up what broke and how I fixed it</h2>
+  <div class="wl" id="wl"></div>
+</div></section>
+
+<style>
+.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px;margin-top:24px}
+.sk div{border-top:3px solid var(--ink);padding:14px 0 22px}
+.sk h3{font-size:18px;margin-bottom:10px}
+.certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
+.cert{background:var(--pa);padding:20px;display:flex;gap:14px;align-items:flex-start}
+.cert svg{flex:none}
+.cert b{display:block;font:700 18px/1.25 "Source Serif 4",serif}
+.cert span{color:var(--mut);font-size:14px}
+@media(max-width:900px){.sk,.certs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:560px){.sk,.certs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="skills"><div class="wrap">
+  <span class="kick">Toolbox</span>
+  <h2>Skills, certifications and education</h2>
+  <div class="sk" id="sk"></div>
+  <div class="certs" id="certs"></div>
+</div></section>
+
+<style>
+.contact{background:#121212;color:#e9eef0}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.contact h2{font-size:clamp(36px,5vw,58px)}
+.contact p{color:#9fb0b8;max-width:46ch}
+.cl{display:grid;gap:10px}
+.cl a,.cl button{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:58px;padding:0 18px;border:1px solid #3a4a52;text-decoration:none;font:600 16px Inter,sans-serif;color:#e9eef0;background:transparent;cursor:pointer;text-align:left}
+.cl a:hover,.cl button:hover{border-color:var(--red)}
+.cl small{font-weight:400;color:#9fb0b8;overflow-wrap:anywhere}
+footer{background:#121212;color:#7d8d94;font-size:14px;border-top:1px solid #2a363c;padding:18px max(5vw,16px)}
+@media(max-width:760px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band contact" id="contact"><div class="wrap">
+  <div>
+    <h2>Need someone to own your pipelines and your on-call?</h2>
+    <p>Open to DevOps, Cloud and Platform Engineering roles. I'm happy to walk through any of these systems in an interview.</p>
+  </div>
+  <div class="cl">
+    <button type="button" id="mail">Email <small id="mailt">mrunalugemuge@gmail.com · click to copy</small></button>
+    <a href="https://www.linkedin.com/in/mrunal-ugemuge/" target="_blank" rel="noopener">LinkedIn <small>in/mrunal-ugemuge ↗</small></a>
+    <a href="https://github.com/Mrunal00712" target="_blank" rel="noopener">GitHub <small>Mrunal00712 ↗</small></a>
+    <a href="https://medium.com/@mrunalgugemuge9850" target="_blank" rel="noopener">Medium <small>@mrunalgugemuge9850 ↗</small></a>
+  </div>
+</div></section>
+<footer><div class="wrap">© <span id="yr"></span> Mrunal Ugemuge · Pune, India</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const tags=a=>`<div class="tags">${a.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>`;
+
+/* ---------- architecture diagram ---------- */
+const N=[
+ {id:'users',x:0,y:.42,t:'Users',s:'web & mobile',d:{lab:'Entry point',h:'Thousands of users across cities',b:['Client apps in Node.js, Angular, React and Laravel served to users across multiple offices and cities.','During a DR exercise for a financial client, switched traffic for thousands of users with a DNS cutover instead of new URLs.']}},
+ {id:'edge',x:.25,y:.42,t:'Route 53',s:'CloudFront · TLS',d:{lab:'Edge',h:'DNS, CDN and TLS',b:['Managed Route 53 domain routing and CloudFront CDN for multiple client environments, including static sites on S3.','Implemented and renewed SSL/TLS certificates; multi-certificate SNI on a single HTTPS listener.']}},
+ {id:'waf',x:.5,y:.42,t:'AWS WAF + ALB',s:'L7 protection',d:{lab:'Security',h:'WAF in front of every ALB',b:['Designed AWS WAF managed and custom rules on ALB to block malicious IPs and bot traffic.','Host-based listener rules route several subdomains through one ALB; instances only accept traffic from the ALB security group.']}},
+ {id:'k8s',x:.75,y:.42,t:'EKS · AKS',s:'20+ services',d:{lab:'Compute',h:'Kubernetes for 20+ microservices',b:['Migrated legacy workloads to containers and ran blue-green deployments on AKS and EKS.','Standardised DevOps playbooks, reducing Kubernetes workload failures by 40%.','Also ECS, EC2 Auto Scaling, Lambda and Azure Functions / App Service.']}},
+ {id:'db',x:1,y:.42,t:'RDS · MongoDB',s:'SQL Server · PG',d:{lab:'Data',h:'Databases that survive bad days',b:['Hardened RDS (MS SQL Server) with automated backups, replication, option and subnet groups.','Recovered MongoDB 4.2 from raw WiredTiger files on a crashed disk with no backups, then upgraded to MongoDB 7 — zero data loss.']}},
+ {id:'git',x:.5,y:.84,t:'CI pipelines',s:'Jenkins · GitLab · ADO',d:{lab:'Delivery',h:'CI/CD with guardrails',b:['Jenkins and Azure DevOps pipelines for 20+ Dockerized services, integrating Terraform, Helm and AWS CDK.','Migrated every repo from Bitbucket to self-hosted GitLab; SonarQube and Gitleaks gates on every run, approval gates for production.','Enforced branch policies, mandatory PR approvals and no policy bypass.']}},
+ {id:'argo',x:.75,y:.84,t:'Argo CD · Flux',s:'GitOps',d:{lab:'GitOps',h:'Every release is a Git commit',b:['Introduced GitOps with Argo CD and Flux: version-controlled releases, automated rollbacks and audit-ready change history across all environments.']}},
+ {id:'obs',x:1,y:.1,t:'Prometheus',s:'Grafana · Loki',d:{lab:'Observability',h:'See it before users do',b:['Centralised monitoring, logging and alerting with Prometheus, Grafana, Loki and CloudWatch to track service-health KPIs and cut MTTR.','Production incidents closed with root-cause analysis; runbooks and SOPs kept for on-call and audits.']}},
+ {id:'dr',x:1,y:.84,t:'DR site',s:'failover drills',d:{lab:'Resilience',h:'DR drills that actually get run',b:['Led a DR activity for a financial client: .NET on IIS, ~10 SQL Server databases and an Oracle DB failing over to AWS.','Validated failover and failback; multi-account, multi-region AWS sustaining 99.98% uptime.']}}
+];
+const E=[['users','edge'],['edge','waf'],['waf','k8s'],['k8s','db'],['git','argo'],['argo','k8s'],['k8s','obs',1],['db','dr',1]];
+const svg=document.getElementById('dia'),panel=document.getElementById('panel');
+let sel='k8s';
+function show(id){sel=id;const d=N.find(n=>n.id===id).d;
+  panel.innerHTML=`<span class="lab">${esc(d.lab)}</span><h3>${esc(d.h)}</h3><ul>${d.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><span class="hint">Select another component in the diagram to see the work behind it.</span>`;
+  svg.querySelectorAll('g.n').forEach(g=>g.querySelector('rect').setAttribute('stroke',g.dataset.id===id?'#e3120b':'currentColor'));
+  svg.querySelectorAll('g.n').forEach(g=>g.querySelector('rect').setAttribute('stroke-width',g.dataset.id===id?3:1.5));}
+const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight,nar=W<600;
+  const bw=nar?W*.3:Math.min(150,(W-24)/5.6),bh=nar?50:58,fs=nar?11:13;
+  const P=n=>nar?{x:W*(n.y<.3?.18:n.y<.6?.5:.82),y:H*(.07+n.x*.86)}:{x:bw/2+12+n.x*(W-bw-24),y:H*(.1+n.y*.78)};
+  const col=getComputedStyle(document.body).color;
+  let o=`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2e6f8e"/></marker></defs>`;
+  // account boundary around waf..db
+  const a=P(N[2]),b=P(N[4]);
+  if(!nar){o+=`<rect x="${a.x-bw/2-18}" y="${a.y-bh/2-44}" width="${Math.min(b.x-a.x+bw+36,W-(a.x-bw/2-18)-4)}" height="${bh+70}" rx="6" fill="none" stroke="#2e6f8e" stroke-dasharray="6 5"/><text x="${a.x-bw/2-8}" y="${a.y-bh/2-26}" font-size="12" font-weight="600" fill="#2e6f8e">AWS / Azure · multi-account VPC</text>`;}
+  E.forEach(([f,t,dash])=>{const p=P(N.find(n=>n.id===f)),q=P(N.find(n=>n.id===t));
+    const dx=q.x-p.x,dy=q.y-p.y,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L;
+    const off=(Math.abs(ux)*bw/2+Math.abs(uy)*bh/2)+4;
+    const x1=p.x+ux*off,y1=p.y+uy*off,x2=q.x-ux*off,y2=q.y-uy*off;
+    o+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#2e6f8e" stroke-width="2" ${dash?'stroke-dasharray="5 5"':''} marker-end="url(#ar)"/>`;
+    if(!dash)o+=`<circle r="4" fill="#e3120b"><animateMotion dur="${2+Math.random()}s" repeatCount="indefinite" path="M${x1} ${y1}L${x2} ${y2}"/></circle>`;});
+  N.forEach(n=>{const p=P(n);
+    o+=`<g class="n" data-id="${n.id}" tabindex="0" role="button" aria-label="${esc(n.t)}"><rect x="${p.x-bw/2+3}" y="${p.y-bh/2+4}" width="${bw}" height="${bh}" fill="#2e6f8e" opacity=".18"/><rect x="${p.x-bw/2}" y="${p.y-bh/2}" width="${bw}" height="${bh}" fill="var(--node)" stroke="currentColor" stroke-width="1.5"/>
+    <text x="${p.x}" y="${p.y-3}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="${col}">${esc(fit(n.t,bw,fs))}</text><text x="${p.x}" y="${p.y+14}" text-anchor="middle" font-size="${fs-1}" fill="#2e6f8e">${esc(fit(n.s,bw,fs-1))}</text></g>`;});
+  svg.innerHTML=o;svg.style.color=col;show(sel);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches&&svg.pauseAnimations)svg.pauseAnimations();};
+function fit(t,w,f){const m=Math.floor((w-12)/(f*.56));return t.length>m?t.slice(0,m-1)+'…':t}
+svg.addEventListener('click',e=>{const g=e.target.closest('g.n');if(g)show(g.dataset.id)});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('g.n');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(g.dataset.id)}});
+const ro=new ResizeObserver(draw);ro.observe(svg);
+
+/* ---------- impact ---------- */
+const I=[['99.98%','uptime on multi-account, multi-region AWS'],['20+','Dockerized microservices on CI/CD'],['40%','fewer Kubernetes workload failures'],['40%','reduction in security risk'],['25%','lower hosting cost after AWS migration'],['15%','cloud cost savings']];
+document.getElementById('imp').innerHTML=I.map(([b,s])=>`<div class="imp"><b>${b}</b><span>${s}</span></div>`).join('');
+
+/* ---------- experience ---------- */
+const X=[
+ ['Kubernetes, GitOps &amp; delivery',['Designed Jenkins and Azure DevOps pipelines for <strong>20+ Dockerized microservices</strong> (Node.js, Angular, React, Laravel) with Terraform, Helm and AWS CDK.','Introduced <strong>GitOps with Argo CD and Flux</strong>: version-controlled releases, automated rollbacks, audit-ready history.','Migrated legacy workloads to containers with <strong>blue-green deployments on AKS and EKS</strong>; playbooks cut workload failures by 40%.','Enforced branch policies and mandatory PR approvals; ran an on-prem GitLab server as primary SCM.']],
+ ['Reliability, observability &amp; incidents',['Built monitoring, logging and alerting with <strong>Prometheus, Grafana, Loki and CloudWatch</strong> to detect anomalies early and cut MTTR.','Architected and secured multi-account AWS environments sustaining <strong>99.98% uptime</strong>.','Executed <strong>DR drills</strong> validating failover and failback; RCA for production incidents; runbooks and SOPs for on-call and audits.','Restored MongoDB from WiredTiger files after an OS crash — <strong>zero permanent data loss</strong>.']],
+ ['Infrastructure as Code &amp; platform',['Provisioned AWS and Azure with <strong>Terraform and CloudFormation</strong>: EC2, EKS, ECS, ECR, RDS, Lambda, VPC, Route 53, AKS, Functions, App Service, ACR, Private Endpoints.','Managed VPC networking, ALB/NLB, NGINX/Apache reverse proxies, domain routing and CloudFront.','Migrated an on-prem operations portal to AWS (ECS, ELB, VPC, Route 53); enterprise moves cut hosting cost by <strong>25%</strong>.','Python, Bash and PowerShell automation for provisioning, cluster ops, Azure SQL diagnostics and repo audits.']],
+ ['Security, compliance &amp; cost',['IAM least privilege, cross-account access, KMS, Secrets Manager, SSL/TLS and private-endpoint isolation — <strong>40% lower security risk</strong>.','AWS WAF managed and custom rules on ALB against malicious IPs and bots; hardened RDS SQL Server.','<strong>15% cloud savings</strong>: Reserved Instances, EBS gp2→gp3, EC2 t2/t3a→t4g Graviton, right-sizing, auto-shutdown of idle and non-prod.','Also: Proxmox virtualisation for internal servers, and a Yahoo Mail → Microsoft 365 migration with minimal downtime.']]
+];
+document.getElementById('pillars').innerHTML=X.map(([h,b])=>`<div class="pil"><h3>${h}</h3><ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+/* ---------- case studies ---------- */
+const C=[
+ {big:1,tg:'Leadership · Disaster recovery',h:'Leading a DR failover for a financial client',p:'First DR I led end to end: .NET apps on IIS, ~10 SQL Server databases and an Oracle database on physical servers, failing over to AWS.',dl:[['Situation','A DR that hadn\'t been run in a long time, prep delayed by production priorities, and thousands of users who couldn\'t switch URLs overnight.'],['What I did','Reviewed every DR and rollback script in two days, coordinated app, DB, infra and network teams, and switched production DNS to DR. When the internal corporate network still failed after cutover, I worked the issue through with the teams under pressure.'],['Outcome','DR validated, failover and failback documented, and a lesson in owning outcomes I wrote up on Medium.']],u:'https://medium.com/@mrunalgugemuge9850/the-dr-activity-that-changed-my-perspective-on-leadership-7118a618b33c'},
+ {tg:'Azure · Zero Trust · Mar 2026 – present',h:'Secure cloud-native web app on Azure',p:'Angular front end and .NET/Node.js APIs on App Service behind Application Gateway WAF, with no public exposure for anything behind it.',b:['Every backend reached only through Private Endpoints inside a dedicated VNet; NSG-enforced traffic.','GitHub + Azure DevOps pipelines with Trivy image scans before push to ACR.','Key Vault secrets, Entra ID auth, Cosmos DB, Blob Storage, Defender for Cloud, Application Insights + Azure Monitor, admin only via Bastion.'],o:'A monitored, compliant zero-trust platform running in production.',s:['App Gateway WAF','Private Endpoints','ACR','Trivy','Key Vault','Entra ID','Defender for Cloud']},
+ {tg:'CI/CD · Nov 2025 – Jan 2026',h:'Bitbucket → GitLab migration and full pipeline automation',p:'Moved every repository to self-hosted GitLab with full history and rebuilt delivery around Jenkins.',b:['Jenkins–GitLab webhooks trigger a pipeline on every push and merge.','SonarQube quality gates and Gitleaks secret scanning on every run.','INT → Staging → Production pipelines for Angular, Node.js and Java, with role-based Jenkins access and production approval gates.'],o:'Manual deployments eliminated across all major services.',s:['GitLab','Jenkins','SonarQube','Gitleaks','Docker']},
+ {tg:'AWS · FinOps · Aug 2024 – present',h:'AWS infrastructure and cost optimisation',p:'Terraform-managed EC2, RDS (MySQL, PostgreSQL), EKS, ECS, ECR, VPC and IAM for multiple client applications.',b:['EBS gp2 → gp3: about 20% cheaper storage with better performance.','EC2 t2/t3a → t4g Graviton: up to 40% saving per instance; Reserved Instances for steady workloads.','CloudWatch + Prometheus + Grafana alerting, DR drills against RTO/RPO, WAF rules for OWASP Top 10 patterns.'],o:'15% overall cloud savings while holding the uptime SLA; an on-prem portal migration to ECS cut hosting cost by 25%.',s:['Terraform','EKS','ECS','RDS','WAF','Graviton']},
+ {tg:'Incident · Dec 2025',h:'MongoDB recovered from a crashed disk, no backups',p:'A non-bootable disk held the only copy of a MongoDB 4.2 database.',b:['Pulled raw WiredTiger .wt files from the damaged disk.','Rebuilt a matching MongoDB 4.2 server in Docker, swapped in the data files and verified them with the wt tool.','Upgraded in place from 4.2 to MongoDB 7 LTS and redeployed the stack.'],o:'100% of the data recovered, application back online within the sprint.',s:['MongoDB','WiredTiger','Docker','Bash']}
+];
+document.getElementById('cgrid').innerHTML=C.map(c=>c.big?`<article class="case big"><div style="display:flex;flex-direction:column;gap:10px"><span class="tg">${c.tg}</span><h3 style="font-size:28px">${c.h}</h3><p>${c.p}</p><a class="rd" href="${c.u}" target="_blank" rel="noopener">Read the full story ↗</a></div><dl>${c.dl.map(([t,d])=>`<div><dt>${t}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl></article>`
+ :`<article class="case"><span class="tg">${c.tg}</span><h3>${c.h}</h3><p>${c.p}</p><ul style="margin:0;padding-left:18px;color:var(--mut);font-size:15px">${c.b.map(x=>`<li style="margin-bottom:6px">${esc(x)}</li>`).join('')}</ul><p style="color:var(--ink)"><strong>Outcome:</strong> ${esc(c.o)}</p>${tags(c.s)}</article>`).join('');
+
+/* ---------- projects ---------- */
+const G='https://github.com/Mrunal00712/',M='https://medium.com/@mrunalgugemuge9850/';
+const PR=[
+ {c:'k8s',k:'Kubernetes · Messaging',t:'3-node HA RabbitMQ on Kubernetes',d:'RabbitMQ Cluster Operator with cert-manager, a 3-replica StatefulSet on persistent volumes, competing consumers in Python, and the dashboard exposed through an NGINX Ingress Controller.',s:['Kubernetes','Helm','RabbitMQ Operator','Ingress-NGINX','Python'],u:M+'running-rabbitmq-on-kubernetes-d05e8e30d18f',l:'Medium write-up'},
+ {c:'cicd',k:'DevSecOps',t:'Boardgame app with a 9-stage pipeline',d:'Spring Boot app with role-based access, shipped by Jenkins through Maven build, SonarQube, Trivy file and image scans, Docker push, Kubernetes deploy and verification.',s:['Jenkins','SonarQube','Trivy','Docker','Kubernetes'],u:G+'Boardgame-Java-',l:'Boardgame-Java-'},
+ {c:'cicd',k:'CI/CD',t:'Dockerized Java web app CI/CD',d:'GitHub push triggers Jenkins; Maven builds and tests, Docker images go to Docker Hub, and the app deploys with a Kubernetes service manifest.',s:['Jenkins','Maven','Docker Hub','Kubernetes'],u:G+'jenkins-docker-maven-java-webapp',l:'jenkins-docker-maven-java-webapp'},
+ {c:'aws',k:'AWS security',t:'Multi-site ALB protected by AWS WAF',d:'Three subdomains on one ALB with SNI certificates and host rules, WAF managed rules plus rate limiting, and EC2 reachable only from the ALB.',s:['AWS WAF','ALB','ACM','EC2','Security Groups'],u:M+'aws-waf-on-alb-tg-on-instance-29fbeb8daab4',l:'Medium write-up'},
+ {c:'k8s',k:'Orchestration',t:'High-availability Docker Swarm',d:'Website deployed as a replicated service on a 3-manager, 3-worker Swarm over an overlay network, surviving node failures.',s:['Docker Swarm','Overlay network'],u:G+'swarm-web',l:'swarm-web'},
+ {c:'k8s',k:'Kubernetes',t:'Stateful WordPress + MySQL on Kubernetes',d:'Deployments, Services, PersistentVolumeClaims and Secrets for a two-tier stateful app.',s:['Kubernetes','PVC','Secrets','MySQL'],u:G+'mysql-wordpress',l:'mysql-wordpress'},
+ {c:'obs',k:'Observability',t:'Prometheus and Grafana monitoring',d:'Metrics scraping with Prometheus and Grafana dashboards for hosts and services.',s:['Prometheus','Grafana'],u:G+'Prometheus',l:'Prometheus'},
+ {c:'aws',k:'AWS automation',t:'Gesture-controlled EC2',d:'Launch and terminate EC2 instances with hand gestures: OpenCV and cvzone read the webcam, boto3 calls AWS.',s:['Python','boto3','OpenCV'],u:G+'aws-ec2instance-handgestures',l:'aws-ec2instance-handgestures'},
+ {c:'cicd',k:'Containers',t:'3-tier app with Docker volumes',d:'WordPress and MySQL containers with host-volume persistence and name-based container networking.',s:['Docker','Volumes','Networking'],u:G+'3-Tier-Architecture',l:'3-Tier-Architecture'}
+];
+const F=[['all','All'],['k8s','Kubernetes'],['cicd','CI/CD'],['aws','AWS'],['obs','Observability']];
+const pg=document.getElementById('pgrid'),fl=document.getElementById('filters');
+pg.innerHTML=PR.map(p=>`<article class="pr" data-c="${p.c}"><span class="k">${p.k}</span><h3>${p.t}</h3><p>${p.d}</p>${tags(p.s)}<a href="${p.u}" target="_blank" rel="noopener">${esc(p.l)} ↗</a></article>`).join('');
+fl.innerHTML=F.map(([v,l],i)=>`<button type="button" data-f="${v}" aria-pressed="${!i}">${l}</button>`).join('');
+fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;pg.querySelectorAll('.pr').forEach(c=>c.style.display=f==='all'||c.dataset.c===f?'':'none')});
+
+/* ---------- writing ---------- */
+const W=[
+ ['Jul 2026','The DR Activity That Changed My Perspective on Leadership','Leading a production DR failover for a financial client.','the-dr-activity-that-changed-my-perspective-on-leadership-7118a618b33c'],
+ ['Jul 2026','Running RabbitMQ on Kubernetes','Operator, 3-node HA, every error hit, Ingress at the end.','running-rabbitmq-on-kubernetes-d05e8e30d18f'],
+ ['Jul 2025','AWS WAF on ALB with an instance target group','Multi-subdomain ALB, SNI and WAF rules, step by step.','aws-waf-on-alb-tg-on-instance-29fbeb8daab4'],
+ ['Dec 2023','Hadoop\'s Parallelism: Tackling Velocity with Data Splitting','Big-data fundamentals.','hadoops-parallelism-magic-tackling-velocity-woes-with-data-splitting-3693c35c4bac'],
+ ['Dec 2023','Optimizing Hadoop Clusters: Limited Storage as a Slave Node','Contributing limited storage to a Hadoop cluster.','optimizing-hadoop-clusters-allocating-limited-storage-as-a-slave-node-540fffd089d4'],
+ ['Sep 2023','Live Video Stream with Real-Time Face Detection and Blurring','Computer vision in Python.','live-video-stream-with-real-time-face-detection-and-blurring-c4c618be4af4']
+];
+document.getElementById('wl').innerHTML=W.map(([d,t,x,s])=>`<a href="${M+s}" target="_blank" rel="noopener"><span class="d">${d}</span><span><span class="t">${esc(t)}</span><span class="x">${esc(x)}</span></span></a>`).join('')+`<a href="https://medium.com/@mrunalgugemuge9850" target="_blank" rel="noopener"><span class="d">All</span><span><span class="t">10 articles on Medium ↗</span></span></a>`;
+
+/* ---------- skills & certs ---------- */
+const S=[
+ ['AWS',['EC2','EKS','ECS','ECR','Lambda','S3','RDS','VPC','IAM','KMS','Route 53','CloudFront','WAF','ALB/NLB','Auto Scaling','CloudFormation','CDK']],
+ ['Azure',['AKS','App Service','Application Gateway WAF','ACR','Private Endpoints','VNet / NSG','Key Vault','Entra ID','Cosmos DB','Blob Storage','Defender for Cloud','Bastion','Functions','Azure SQL']],
+ ['Kubernetes & GitOps',['Kubernetes','Docker','Helm','Argo CD','Flux','Blue-green','Docker Swarm','RabbitMQ Operator']],
+ ['IaC, CI/CD & DevSecOps',['Terraform','Ansible','Jenkins','Azure Pipelines','GitHub Actions','GitLab','SonarQube','Trivy','Gitleaks','Maven']],
+ ['Observability & ops',['Prometheus','Grafana','Loki','CloudWatch','Application Insights','Azure Monitor','Incident response','RCA','DR drills']],
+ ['Scripting, data & OS',['Python','Bash','PowerShell','MongoDB','MySQL','PostgreSQL','MS SQL Server','NGINX','Apache','Proxmox','Linux','Windows Server']]
+];
+document.getElementById('sk').innerHTML=S.map(([h,t])=>`<div><h3>${h}</h3>${tags(t)}</div>`).join('');
+const badge=c=>`<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 2l17 9v22l-17 9-17-9V11z" fill="${c}"/><path d="M15 22l5 5 9-10" stroke="#fff" stroke-width="3" fill="none"/></svg>`;
+const CE=[['#e3120b','AWS Certified Solutions Architect – Associate','Amazon Web Services · Feb 2025 – Feb 2028 · ID 894487fd0588431b9f870bd5e4e619af'],['#e3120b','Red Hat Enterprise Linux Automation with Ansible (RH294)','Red Hat · Dec 2022'],['#2e6f8e','AWS Cloud Solutions Architect Specialization','Coursera · Apr 2023'],['#2e6f8e','AWS Cloud Enablement Training','LinuxWorld Informatics · Mar 2023'],['#2e6f8e','PCAP: Programming Essentials in Python','Cisco · Jul 2023'],['#2e6f8e','ARTH – The School of Technologies','LinuxWorld Informatics'],['#4d5a60','Object Oriented Programming in Java','Coursera · Nov 2022'],['#4d5a60','Product Design, Prototyping and Testing','edX verified · Nov 2022'],['#121212','B.Tech, 2020 – 2024','Shri Ramdeobaba College of Engineering and Management, Nagpur']];
+document.getElementById('certs').innerHTML=CE.map(([c,b,s])=>`<div class="cert">${badge(c)}<div><b>${b}</b><span>${s}</span></div></div>`).join('');
+
+/* ---------- contact ---------- */
+document.getElementById('mail').addEventListener('click',async()=>{const t=document.getElementById('mailt');try{await navigator.clipboard.writeText('mrunalugemuge@gmail.com');t.textContent='Copied to clipboard'}catch(e){t.textContent='mrunalugemuge@gmail.com'}setTimeout(()=>t.textContent='mrunalugemuge@gmail.com · click to copy',2500)});
+document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
