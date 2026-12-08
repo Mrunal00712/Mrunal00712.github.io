@@ -34,13 +34,14 @@ nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid
 nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;padding:0 max(5vw,16px)}
 @media(max-width:640px){nav .links{margin-left:0;width:100%;border-top:1px solid var(--line)}nav .links a{min-height:44px}nav .me{min-height:48px}}
 nav .me{font:700 19px "Source Serif 4",serif;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:10px;min-height:56px}
+nav .me span{display:flex;flex-direction:column;line-height:1.2;padding:8px 0}nav .me small{font:500 13px Inter,sans-serif;color:var(--mut);white-space:normal}
 nav .me i{width:12px;height:22px;background:var(--red);display:inline-block}
 nav .links{display:flex;gap:18px;margin-left:auto}
 nav .links a{text-decoration:none;font-size:15px;font-weight:500;color:var(--mut);min-height:56px;display:flex;align-items:center;white-space:nowrap}
 nav .links a:hover{color:var(--ink)}
 </style>
 <nav><div class="wrap">
-  <a class="me" href="#top"><i></i>Mrunal Ugemuge</a>
+  <a class="me" href="#top"><i></i><span>Mrunal Ugemuge<small>Cloud &amp; DevOps Engineer · AWS Certified Solutions Architect – Associate</small></span></a>
   <div class="links scroll">
     <a href="#experience">Experience</a><a href="#cases">Work</a><a href="#projects">Projects</a><a href="#writing">Writing</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
   </div>
@@ -49,7 +50,7 @@ nav .links a:hover{color:var(--ink)}
 <style>
 .hero{background:var(--pa)}
 .hero .top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:28px}
-.hero h1{font-size:clamp(38px,5.6vw,64px)}
+.hero h1{font-size:clamp(36px,4.6vw,56px)}
 .hero .meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--mut);font-size:15px;margin-top:14px}
 .hero .meta b{color:var(--ink);font-weight:600}
 .cta{display:flex;flex-wrap:wrap;gap:10px}
@@ -70,7 +71,7 @@ nav .links a:hover{color:var(--ink)}
   <div class="top">
     <div>
       <span class="kick">DevOps &amp; Cloud Engineer</span>
-      <h1>I keep production fast, safe and cheap on AWS and Azure.</h1>
+      <h1>I keep production fast, secure, reliable and cheap on AWS and Azure.</h1>
       <div class="meta"><span><b>AWS Certified</b> Solutions Architect – Associate</span><span><b>2.4+ years</b> in production</span><span>Pune, India</span></div>
     </div>
     <div>
@@ -210,8 +211,8 @@ footer{background:#121212;color:#7d8d94;font-size:14px;border-top:1px solid #2a3
 </style>
 <section class="band contact" id="contact"><div class="wrap">
   <div>
-    <h2>Need someone to own your pipelines and your on-call?</h2>
-    <p>Open to DevOps, Cloud and Platform Engineering roles. I'm happy to walk through any of these systems in an interview.</p>
+    <h2>Let's connect.</h2>
+    <p>Happy to talk cloud architecture, Kubernetes, CI/CD and DevOps — or swap notes on anything I've written.</p>
   </div>
   <div class="cl">
     <button type="button" id="mail">Email <small id="mailt">mrunalugemuge@gmail.com · click to copy</small></button>
