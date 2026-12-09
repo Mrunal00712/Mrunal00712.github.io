@@ -43,7 +43,7 @@ nav .links a:hover{color:var(--ink)}
 <nav><div class="wrap">
   <a class="me" href="#top"><i></i><span>Mrunal Ugemuge<small>Cloud &amp; DevOps Engineer · AWS Certified Solutions Architect – Associate</small></span></a>
   <div class="links scroll">
-    <a href="#experience">Experience</a><a href="#cases">Work</a><a href="#projects">Projects</a><a href="#writing">Writing</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    <a href="#experience">Experience</a><a href="#timeline">Timeline</a><a href="#cases">Work</a><a href="#projects">Projects</a><a href="#writing">Writing</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
   </div>
 </div></nav>
 
@@ -132,6 +132,37 @@ nav .links a:hover{color:var(--ink)}
 .case a.rd{font-weight:600;text-decoration:none;color:var(--red);margin-top:auto;min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:760px){.cgrid,.case.big{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+.tl .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+.tlf{display:flex;flex-wrap:wrap;gap:8px}
+.tlf button{font:600 14px Inter,sans-serif;min-height:44px;padding:0 14px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.tlf button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tlist{list-style:none;margin:28px 0 0;padding:0;position:relative}
+.tlist::before{content:"";position:absolute;left:7.2em;top:6px;bottom:6px;width:2px;background:var(--line)}
+.yr{font:700 26px "Source Serif 4",serif;padding:18px 0 6px;position:relative}
+.ti{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:0 1.6em;padding:12px 0;position:relative}
+.ti::before{content:"";position:absolute;left:calc(7.2em - 6px);top:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--c,#2e6f8e)}
+.ti .when{font-size:14px;color:var(--mut);padding-top:3px;text-align:right;padding-right:.4em}
+.ti .box{padding-left:.6em}
+.ti .cat{font-size:12px;font-weight:600;color:var(--c,#2e6f8e)}
+.ti h3{font-size:19px;margin:2px 0 2px}
+.ti .org{font-size:14px;color:var(--mut)}
+.ti ul{margin:8px 0 0;padding-left:18px;color:var(--mut);font-size:15px}
+.ti li{margin-bottom:4px}
+.ti .acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px;align-items:center}
+.ti .acts a,.ti .acts button{display:inline-flex;align-items:center;font:600 14px Inter,sans-serif;color:var(--ink);background:none;border:0;padding:0;min-height:36px;cursor:pointer;text-decoration:none}
+.ti .acts a:hover,.ti .acts button:hover{color:var(--red)}
+@media(max-width:600px){.tlist::before{left:6px}.yr{padding-left:28px}.ti{grid-template-columns:minmax(0,1fr);padding-left:28px}.ti::before{left:0}.ti .when{text-align:left;padding:0}.ti .box{padding:0}}
+</style>
+<section class="band tl" id="timeline"><div class="wrap">
+  <div class="top">
+    <div><span class="kick">Timeline</span><h2>From first Linux lab to production</h2>
+    <p class="sub">Every role, programme, project, certification and article with its dates. Each entry has a Copy button that gives you plain text ready for Naukri or LinkedIn.</p></div>
+    <div class="tlf" id="tlf" role="group" aria-label="Filter timeline"></div>
+  </div>
+  <ol class="tlist" id="tlist"></ol>
+</div></section>
+
 <section class="band cases" id="cases"><div class="wrap">
   <span class="kick">Featured work</span>
   <h2>Production work, start to finish</h2>
@@ -213,11 +244,15 @@ nav .links a:hover{color:var(--ink)}
 .wl .d{font-size:14px;opacity:.8;white-space:nowrap}
 .wl .t{font:600 19px/1.3 "Source Serif 4",serif}
 .wl .x{display:block;font:14px Inter,sans-serif;opacity:.85;margin-top:4px}
+.wl a[hidden]{display:none}
+.wmore{grid-column:1/-1;justify-self:start;margin-top:18px;min-height:46px;padding:0 20px;font:600 15px Inter,sans-serif;color:#fff;background:transparent;border:2px solid #fff;cursor:pointer}
+.wmore:hover{background:#fff;color:#2e6f8e}
 @media(max-width:760px){.wl{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band writing" id="writing"><div class="wrap">
   <span class="kick">Writing on Medium</span>
   <h2>I write up what broke and how I fixed it</h2>
+  <p class="sub">31 articles since 2022 on DevOps and cloud, data and AI, and programming.</p>
   <div class="wl" id="wl"></div>
 </div></section>
 
@@ -340,12 +375,51 @@ document.getElementById('cgrid').innerHTML=C.map(c=>c.big?`<article class="case 
 
 /* ---------- projects ---------- */
 const G='https://github.com/Mrunal00712/',M='https://medium.com/@mrunalgugemuge9850/';
+
+/* ---------- timeline ---------- */
+const TC={work:['Work','#e3120b'],learn:['Learning','#2e6f8e'],proj:['Project','#121212'],cert:['Certification','#b7791f'],write:['Writing','#5b7f3a']};
+const TL=[
+ {y:'2026',d:'Mar 2026 – now',c:'proj',t:'Secure cloud-native web app on Azure (zero trust)',o:'Harrier Information Systems',b:['Angular front end and .NET/Node.js APIs on App Service behind Application Gateway WAF and NSGs','All backends reachable only through Private Endpoints in a dedicated VNet','GitHub + Azure DevOps pipelines with Trivy image scans before push to ACR','Key Vault, Entra ID, Cosmos DB, Blob Storage, Defender for Cloud, Application Insights, Azure Monitor and Bastion-only admin access'],s:['Azure','App Gateway WAF','Private Endpoints','Azure DevOps','Trivy']},
+ {y:'2026',d:'2026',c:'proj',t:'trip-vault: my own private "Drive" on AWS',o:'Personal project',b:['React + TypeScript on S3 and CloudFront with Origin Access Control','Cognito, API Gateway, 5 Lambda functions (Node.js 22, arm64) and DynamoDB with per-trip viewer/editor roles','Direct-to-S3 multi-GB uploads with pre-signed URLs','Azure DevOps YAML pipelines deploying through OIDC with zero static AWS keys'],s:['AWS','Serverless','Cognito','DynamoDB','OIDC'],u:'#trip-vault',l:'See the project'},
+ {y:'2026',d:'Jul 2026',c:'write',t:'Running RabbitMQ on Kubernetes · The DR Activity That Changed My Perspective on Leadership',o:'Medium',b:['3-node HA RabbitMQ with the Cluster Operator, cert-manager, persistent storage and NGINX Ingress','What leading a production DR failover for a financial client taught me'],u:'https://medium.com/@mrunalgugemuge9850',l:'Read on Medium'},
+ {y:'2026',d:'Nov 2025 – Jan 2026',c:'proj',t:'GitLab migration and full CI/CD automation',o:'Harrier Information Systems',b:['Migrated every repository from Bitbucket to self-hosted GitLab with full history','Jenkins–GitLab webhooks trigger a pipeline on every push and merge','SonarQube quality gates and Gitleaks secret scanning on every run','INT → Staging → Production pipelines for Angular, Node.js and Java with approval gates; manual deployments eliminated'],s:['GitLab','Jenkins','SonarQube','Gitleaks','Docker']},
+ {y:'2025',d:'Dec 2025',c:'proj',t:'Critical MongoDB recovery with zero data loss',o:'Harrier Information Systems',b:['Recovered a MongoDB 4.2 database from raw WiredTiger files on a non-bootable disk with no backups','Rebuilt a matching server in Docker, verified the data with the wt tool, then upgraded to MongoDB 7 LTS','100% of the data recovered; application back online within the sprint'],s:['MongoDB','WiredTiger','Docker','Bash']},
+ {y:'2025',d:'Jul 2025',c:'write',t:'AWS WAF on ALB with an instance target group',o:'Medium',b:['Multi-subdomain HTTPS on one ALB with SNI certificates, host-based rules and AWS WAF'],u:M+'aws-waf-on-alb-tg-on-instance-29fbeb8daab4',l:'Read on Medium'},
+ {y:'2025',d:'Feb 2025',c:'cert',t:'AWS Certified Solutions Architect – Associate',o:'Amazon Web Services · valid to Feb 2028',b:['Credential ID 894487fd0588431b9f870bd5e4e619af']},
+ {y:'2024',d:'Aug 2024 – now',c:'work',t:'Cloud & DevOps Engineer',o:'Harrier Information Systems · Pune',b:['AWS (EC2, RDS, EKS, ECS, ECR, VPC, IAM, WAF) and Azure provisioned with Terraform; 99.98% uptime','Kubernetes (EKS/AKS) for 100+ microservices with rolling updates, HPA auto-scaling and namespace RBAC','CI/CD in Jenkins, Azure DevOps and GitHub Actions; GitOps with Argo CD across INT, staging and production','DR drills, Prometheus/Grafana/CloudWatch/Application Insights monitoring and 15% cloud cost savings'],s:['AWS','Azure','Kubernetes','Terraform','Jenkins','Argo CD'],u:'#experience',l:'Full details'},
+ {y:'2024',d:'2020 – 2024',c:'learn',t:'B.Tech',o:'Shri Ramdeobaba College of Engineering and Management, Nagpur',b:['Completed alongside the ARTH 3.0 DevOps programme']},
+ {y:'2023',d:'Dec 2023',c:'write',t:'Three articles on Hadoop and big data',o:'Medium',b:['Parallelism and data splitting, contributing limited storage as a slave node, and how tech giants use Hadoop']},
+ {y:'2023',d:'Nov – Dec 2023',c:'proj',t:'Dockerized Java web app CI/CD',o:'ARTH 3.0 · LinuxWorld',b:['End-to-end CI/CD pipeline for a Java web app using Jenkins, Maven and Docker','Automated builds, custom Docker image creation and deployment stages','Faster release cycles and fewer manual errors'],s:['Jenkins','Maven','Docker'],u:G+'jenkins-docker-maven-java-webapp',l:'GitHub'},
+ {y:'2023',d:'Oct – Nov 2023',c:'proj',t:'Swarm-Web: high-availability Docker Swarm',o:'ARTH 3.0 · LinuxWorld',b:['Docker Swarm for a high-availability website deployment','3 manager and 3 worker nodes for fault tolerance','Seamless scaling and robust container management'],s:['Docker Swarm','Overlay network'],u:G+'swarm-web',l:'GitHub'},
+ {y:'2023',d:'Sep 2023',c:'write',t:'14 articles in one month for ARTH 3.0',o:'Medium',b:['Ansible for Docker deployments, Docker-in-Docker, OpenShift use cases, WordPress on AWS with RDS','Python and OpenCV projects: live face blurring, image swapping, NumPy art and a video chat','Railway reservation system, a Python multi-technology menu program and C++ for server-side web']},
+ {y:'2023',d:'Jul – Aug 2023',c:'write',t:'Integration of Maven with Jenkins · Prometheus: Having an Eye on Devices',o:'Medium',b:['Hands-on CI and monitoring write-ups from the internship']},
+ {y:'2023',d:'2023',c:'cert',t:'AWS Cloud Solutions Architect Specialization · AWS Cloud Enablement · PCAP Python',o:'Coursera (Apr 2023) · LinuxWorld (Mar 2023) · Cisco (Jul 2023)',b:[]},
+ {y:'2023',d:'Feb – Jun 2023',c:'write',t:'Articles on AWS, Kubernetes and Kafka',o:'Medium',b:['How a premium car maker uses AWS, launching EC2 and attaching EBS with the AWS CLI, the power of Kubernetes, and Apache Kafka']},
+ {y:'2022',d:'Sep 2022 – Oct 2023',c:'learn',t:'ARTH 3.0 – The School of Technologies · DevOps internship',o:'LinuxWorld Informatics Pvt. Ltd. (Jaipur)',b:['Programme alongside B.Tech: theory, hands-on labs and projects','DevOps: Jenkins CI/CD, Ansible, Prometheus & Grafana, Git, GitLab','Containers & Kubernetes: Docker, Red Hat OpenShift, CKA/CKAD training','Cloud: AWS Solutions Architect and Developer tracks, Terraform','Also Linux (RHEL), networking, Python, Bash, Java, MERN full stack and machine learning','Built an end-to-end CI/CD pipeline for a Java web application'],s:['Jenkins','Ansible','Docker','Kubernetes','AWS','Terraform']},
+ {y:'2022',d:'Dec 2022',c:'cert',t:'Red Hat Enterprise Linux Automation with Ansible (RH294)',o:'Red Hat',b:[]},
+ {y:'2022',d:'Oct – Nov 2022',c:'write',t:'First articles: Deep Dive on JVM · Microservices',o:'Medium',b:['Started writing about what I was learning']}
+];
+const TF=[['all','All'],['work','Work'],['proj','Projects'],['learn','Learning'],['cert','Certifications'],['write','Writing']];
+const tlist=document.getElementById('tlist'),tlf=document.getElementById('tlf');
+const plain=e=>[e.t+(e.o?' — '+e.o:''),e.d,...e.b.map(x=>'• '+x),e.s?'Skills: '+e.s.join(', '):''].filter(Boolean).join('\n');
+const renderTL=f=>{let last='',o='';TL.forEach((e,i)=>{if(f!=='all'&&e.c!==f)return;if(e.y!==last){o+=`<li class="yr">${e.y}</li>`;last=e.y}
+  const [cn,cc]=TC[e.c];
+  o+=`<li class="ti" style="--c:${cc}"><div class="when">${esc(e.d)}</div><div class="box"><span class="cat">${cn}</span><h3>${esc(e.t)}</h3>${e.o?`<div class="org">${esc(e.o)}</div>`:''}${e.b.length?`<ul>${e.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${e.s?`<div style="margin-top:8px">${tags(e.s)}</div>`:''}<div class="acts"><button type="button" data-i="${i}">Copy for Naukri / LinkedIn</button>${e.u?`<a href="${e.u}" ${e.u[0]==='#'?'':'target="_blank" rel="noopener"'}>${esc(e.l)}${e.u[0]==='#'?' ↓':' ↗'}</a>`:''}</div></div></li>`;});
+  tlist.innerHTML=o;};
+tlf.innerHTML=TF.map(([v,l],i)=>`<button type="button" data-f="${v}" aria-pressed="${!i}">${l}</button>`).join('');
+tlf.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tlf.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderTL(b.dataset.f)});
+tlist.addEventListener('click',async e=>{const b=e.target.closest('button[data-i]');if(!b)return;const txt=plain(TL[+b.dataset.i]);
+  try{await navigator.clipboard.writeText(txt);b.textContent='Copied ✓'}catch(err){const r=document.createRange();const p=b.closest('.box');r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected — press Ctrl+C'}
+  setTimeout(()=>b.textContent='Copy for Naukri / LinkedIn',2200)});
+renderTL('all');
+
 const PR=[
  {c:'k8s',k:'Kubernetes · Messaging',t:'3-node HA RabbitMQ on Kubernetes',d:'RabbitMQ Cluster Operator with cert-manager, a 3-replica StatefulSet on persistent volumes, competing consumers in Python, and the dashboard exposed through an NGINX Ingress Controller.',s:['Kubernetes','Helm','RabbitMQ Operator','Ingress-NGINX','Python'],u:M+'running-rabbitmq-on-kubernetes-d05e8e30d18f',l:'Medium write-up'},
  {c:'cicd',k:'DevSecOps',t:'Boardgame app with a 9-stage pipeline',d:'Spring Boot app with role-based access, shipped by Jenkins through Maven build, SonarQube, Trivy file and image scans, Docker push, Kubernetes deploy and verification.',s:['Jenkins','SonarQube','Trivy','Docker','Kubernetes'],u:G+'Boardgame-Java-',l:'Boardgame-Java-'},
- {c:'cicd',k:'CI/CD',t:'Dockerized Java web app CI/CD',d:'GitHub push triggers Jenkins; Maven builds and tests, Docker images go to Docker Hub, and the app deploys with a Kubernetes service manifest.',s:['Jenkins','Maven','Docker Hub','Kubernetes'],u:G+'jenkins-docker-maven-java-webapp',l:'jenkins-docker-maven-java-webapp'},
+ {c:'cicd',k:'CI/CD · Nov – Dec 2023',t:'Dockerized Java web app CI/CD',d:'End-to-end Jenkins pipeline: a GitHub push triggers Maven build and test, a custom Docker image goes to Docker Hub and the app deploys automatically, speeding up releases and cutting manual errors.',s:['Jenkins','Maven','Docker Hub','Kubernetes'],u:G+'jenkins-docker-maven-java-webapp',l:'jenkins-docker-maven-java-webapp'},
+ {c:'cicd',k:'CI/CD · Sep 2022 – Oct 2023 · internship',t:'End-to-end CI/CD for a Java web application',d:'Built during the ARTH 3.0 internship at LinuxWorld: Jenkins integrated with Maven to build, test and deploy a Java web app automatically on every commit.',s:['Jenkins','Maven','Git','Java'],u:M+'integration-of-maven-with-jenkins-faa413f7002a',l:'Medium write-up'},
  {c:'aws',k:'AWS security',t:'Multi-site ALB protected by AWS WAF',d:'Three subdomains on one ALB with SNI certificates and host rules, WAF managed rules plus rate limiting, and EC2 reachable only from the ALB.',s:['AWS WAF','ALB','ACM','EC2','Security Groups'],u:M+'aws-waf-on-alb-tg-on-instance-29fbeb8daab4',l:'Medium write-up'},
- {c:'k8s',k:'Orchestration',t:'High-availability Docker Swarm',d:'Website deployed as a replicated service on a 3-manager, 3-worker Swarm over an overlay network, surviving node failures.',s:['Docker Swarm','Overlay network'],u:G+'swarm-web',l:'swarm-web'},
+ {c:'k8s',k:'Orchestration · Oct – Nov 2023',t:'High-availability Docker Swarm',d:'Website deployed as a replicated service on a 3-manager, 3-worker Swarm over an overlay network, with fault tolerance, easy scaling and robust container management.',s:['Docker Swarm','Overlay network'],u:G+'swarm-web',l:'swarm-web'},
  {c:'k8s',k:'Kubernetes',t:'Stateful WordPress + MySQL on Kubernetes',d:'Deployments, Services, PersistentVolumeClaims and Secrets for a two-tier stateful app.',s:['Kubernetes','PVC','Secrets','MySQL'],u:G+'mysql-wordpress',l:'mysql-wordpress'},
  {c:'obs',k:'Observability',t:'Prometheus and Grafana monitoring',d:'Metrics scraping with Prometheus and Grafana dashboards for hosts and services.',s:['Prometheus','Grafana'],u:G+'Prometheus',l:'Prometheus'},
  {c:'aws',k:'AWS automation',t:'Gesture-controlled EC2',d:'Launch and terminate EC2 instances with hand gestures: OpenCV and cvzone read the webcam, boto3 calls AWS.',s:['Python','boto3','OpenCV'],u:G+'aws-ec2instance-handgestures',l:'aws-ec2instance-handgestures'},
@@ -359,14 +433,43 @@ fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 
 /* ---------- writing ---------- */
 const W=[
- ['Jul 2026','The DR Activity That Changed My Perspective on Leadership','Leading a production DR failover for a financial client.','the-dr-activity-that-changed-my-perspective-on-leadership-7118a618b33c'],
- ['Jul 2026','Running RabbitMQ on Kubernetes','Operator, 3-node HA, every error hit, Ingress at the end.','running-rabbitmq-on-kubernetes-d05e8e30d18f'],
- ['Jul 2025','AWS WAF on ALB with an instance target group','Multi-subdomain ALB, SNI and WAF rules, step by step.','aws-waf-on-alb-tg-on-instance-29fbeb8daab4'],
- ['Dec 2023','Hadoop\'s Parallelism: Tackling Velocity with Data Splitting','Big-data fundamentals.','hadoops-parallelism-magic-tackling-velocity-woes-with-data-splitting-3693c35c4bac'],
- ['Dec 2023','Optimizing Hadoop Clusters: Limited Storage as a Slave Node','Contributing limited storage to a Hadoop cluster.','optimizing-hadoop-clusters-allocating-limited-storage-as-a-slave-node-540fffd089d4'],
- ['Sep 2023','Live Video Stream with Real-Time Face Detection and Blurring','Computer vision in Python.','live-video-stream-with-real-time-face-detection-and-blurring-c4c618be4af4']
+ ['Jul 2026','The DR Activity That Changed My Perspective on Leadership','ops','the-dr-activity-that-changed-my-perspective-on-leadership-7118a618b33c'],
+ ['Jul 2026','Running RabbitMQ on Kubernetes','ops','running-rabbitmq-on-kubernetes-d05e8e30d18f'],
+ ['Jul 2025','AWS WAF on ALB with an instance target group','ops','aws-waf-on-alb-tg-on-instance-29fbeb8daab4'],
+ ['Dec 2023','Hadoop\'s Parallelism Magic: Tackling Velocity Woes with Data Splitting','data','hadoops-parallelism-magic-tackling-velocity-woes-with-data-splitting-3693c35c4bac'],
+ ['Dec 2023','Optimizing Hadoop Clusters: Allocating Limited Storage as a Slave Node','data','optimizing-hadoop-clusters-allocating-limited-storage-as-a-slave-node-540fffd089d4'],
+ ['Dec 2023','Unveiling the Powerhouse: How Tech Giants Harness Big Data with Hadoop','data','unveiling-the-powerhouse-how-tech-giants-harness-big-data-with-hadoop-dbda12563d1b'],
+ ['Sep 2023','How NLP Empowers Multinational Companies','data','how-natural-language-processing-nlp-empowers-multi-national-companies-mncs-to-shine-in-the-2162f8fe9c42'],
+ ['Sep 2023','How AI/ML Is Propelling Multinational Corporations','data','how-ai-ml-is-propelling-multinational-corporations-to-the-pinnacle-of-success-7c55e5914255'],
+ ['Sep 2023','Mastering Image Manipulation with Python and OpenCV','data','mastering-image-manipulation-combining-and-swapping-with-python-and-opencv-a52364460b59'],
+ ['Sep 2023','Artistic Adventures in Code: Visual Masterpieces with NumPy','data','artistic-adventures-in-code-creating-visual-masterpieces-with-numpy-566d3a875d22'],
+ ['Sep 2023','Live Streaming Video Chat','data','live-streaming-video-chat-532eae686cd7'],
+ ['Sep 2023','Live Video Stream with Real-Time Face Detection and Blurring','data','live-video-stream-with-real-time-face-detection-and-blurring-c4c618be4af4'],
+ ['Sep 2023','Unleashing the Power of OpenShift: Industry Use Cases','ops','unleashing-the-power-of-openshift-industry-use-cases-and-how-it-works-73ff3295f93f'],
+ ['Sep 2023','A Step-by-Step Guide to WordPress on AWS with RDS','ops','a-step-by-step-guide-to-setting-up-wordpress-on-aws-with-rds-274fdc33061b'],
+ ['Sep 2023','Automating Docker Container Deployment with Ansible','ops','automating-docker-container-deployment-with-ansible-b248777922ae'],
+ ['Sep 2023','Automating Success: How Industries Solve Challenges with Ansible','ops','automating-success-how-industries-are-solving-challenges-with-ansible-723f31e90885'],
+ ['Sep 2023','Docker-in-Docker: Running Containers Inside Containers','ops','docker-in-docker-dind-running-containers-inside-containers-ef0ca0f1c92f'],
+ ['Sep 2023','Fun Linux Commands: A Playful Exploration','ops','fun-linux-commands-a-playful-exploration-ac4870711fe5'],
+ ['Sep 2023','Exploring Zenity: Linux Dialog Boxes','ops','exploring-zenity-a-users-guide-to-linux-dialog-boxes-cd3342c1fe83'],
+ ['Sep 2023','Exploring C++ for Server-Side Web Development','code','exploring-c-for-server-side-web-development-4599454d98a1'],
+ ['Sep 2023','A Multi-Technology Python Menu-Based Program','code','creating-a-multi-technology-python-menu-based-program-a-showcase-of-integration-e5fac5b7b9e1'],
+ ['Sep 2023','Arth 3.0 task','code','arth-3-0-task-f94f219b8840'],
+ ['Sep 2023','Railway Reservation System','code','railway-reservation-system-31b4f53f4be3'],
+ ['Aug 2023','Prometheus: Having an Eye on Devices','ops','prometheus-having-an-eye-on-devices-a809437d5b86'],
+ ['Jul 2023','Integration of Maven with Jenkins','ops','integration-of-maven-with-jenkins-faa413f7002a'],
+ ['Jun 2023','Nothing in Between, I Am So Fast: Apache Kafka','ops','it-is-more-like-nothing-in-between-i-am-so-fast-apache-kafka-900bf4208eaf'],
+ ['May 2023','The Power of Containerization Technology: Kubernetes','ops','the-power-of-containerization-technology-kubernetes-e37bf0b5bcce'],
+ ['Mar 2023','Launching EC2 and Attaching EBS with the AWS CLI','ops','launching-ec2-instance-and-connecting-the-ebs-volume-using-aws-cli-bbe7da184549'],
+ ['Feb 2023','How a Premium Car Manufacturer Uses AWS','ops','how-one-of-the-leading-manufacturers-of-premium-cars-company-uses-aws-7e9722a3068b'],
+ ['Nov 2022','Microservices','code','microservices-6f0d17d38417'],
+ ['Oct 2022','Deep Dive on JVM','code','deep-dive-on-jvm-d5c1d4ecd41d']
 ];
-document.getElementById('wl').innerHTML=W.map(([d,t,x,s])=>`<a href="${M+s}" target="_blank" rel="noopener"><span class="d">${d}</span><span><span class="t">${esc(t)}</span><span class="x">${esc(x)}</span></span></a>`).join('')+`<a href="https://medium.com/@mrunalgugemuge9850" target="_blank" rel="noopener"><span class="d">All</span><span><span class="t">10 articles on Medium ↗</span></span></a>`;
+const WT={ops:'DevOps & Cloud',data:'Data & AI',code:'Programming'};
+const wl=document.getElementById('wl');
+const wrow=([d,t,c,s],i)=>`<a href="${M+s}" target="_blank" rel="noopener" ${i>=6?'data-more hidden':''}><span class="d">${d}</span><span><span class="t">${esc(t)}</span><span class="x">${WT[c]}</span></span></a>`;
+wl.innerHTML=W.map(wrow).join('')+`<button type="button" id="wmore" class="wmore">Show all ${W.length} articles</button>`;
+document.getElementById('wmore').addEventListener('click',e=>{const open=e.target.dataset.open==='1';wl.querySelectorAll('[data-more]').forEach(a=>a.hidden=open);e.target.dataset.open=open?'0':'1';e.target.textContent=open?`Show all ${W.length} articles`:'Show fewer';});
 
 /* ---------- skills & certs ---------- */
 const S=[
