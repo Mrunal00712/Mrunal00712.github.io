@@ -152,12 +152,55 @@ nav .links a:hover{color:var(--ink)}
 .tag{font-size:13px;padding:2px 9px;background:var(--pa);white-space:nowrap}
 .pr a{font-weight:600;font-size:15px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;overflow-wrap:anywhere}
 .pr a:hover{color:var(--red)}
+.tv{margin-top:28px;border:2px solid var(--ink);background:var(--bg)}
+.tv .tvh{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px 40px;padding:24px 24px 8px}
+.tv .tvh h3{font-size:clamp(26px,3vw,34px)}
+.tv .tvh p{margin:8px 0 0;color:var(--mut)}
+.tv .why{background:var(--pa);padding:16px 18px;font-size:15px;color:var(--mut);align-self:start}
+.tv .why b{color:var(--ink)}
+.tvfig{position:relative;min-height:380px;margin:8px 0;border-block:1px solid var(--line)}
+.tvfig>svg{position:absolute;inset:0;width:100%;height:100%}
+.tv .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;padding:8px 24px 24px}
+.tv .cols h4{margin:12px 0 6px;font:600 15px Inter,sans-serif;color:var(--red)}
+.tv .cols ul{margin:0;padding-left:18px;color:var(--mut);font-size:15px}
+.tv .cols li{margin-bottom:6px}
+@media(max-width:860px){.tv .tvh,.tv .cols{grid-template-columns:minmax(0,1fr)}.tvfig{min-height:760px}}
 </style>
 <section class="band" id="projects"><div class="wrap">
   <div class="ph">
     <div><span class="kick">Projects &amp; labs</span><h2>Built to learn it properly</h2></div>
     <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
   </div>
+  <article class="tv" id="trip-vault">
+    <div class="tvh">
+      <div>
+        <span class="kick">Personal build · Serverless on AWS</span>
+        <h3>trip-vault — my own private “Drive” on AWS</h3>
+        <p>Instead of paying for Google Drive or another storage plan, I built a secure web app in my own AWS account for confidential documents, trip photos, videos and family memories. Each trip can be shared with family and friends as a viewer or an editor.</p>
+        <div class="cta" style="margin-top:16px"><a class="btn p" href="https://d1042k22kbh1jh.cloudfront.net" target="_blank" rel="noopener">Open the live app ↗</a><span style="align-self:center;color:var(--mut);font-size:14px">Private vault: visitors see the sign-in page</span></div>
+      </div>
+      <div class="why"><b>Why I built it:</b> to own my data and to run a real product end to end: auth, API, storage, CI/CD, security and cost, all in one account. Multi-GB videos upload straight to S3, and no long-lived AWS keys exist anywhere.</div>
+    </div>
+    <div class="tvfig"><svg id="tvd" role="img" aria-label="trip-vault architecture: browser to CloudFront and private S3 front end; Cognito sign-in; API Gateway with a Cognito authorizer calling five Lambda functions that use DynamoDB and sign S3 URLs; direct uploads to a private, versioned S3 bucket; Azure DevOps deploying through OIDC to an IAM role."></svg></div>
+    <div class="cols">
+      <div><h4>Application</h4><ul>
+        <li>React + TypeScript on S3 + CloudFront, private bucket with Origin Access Control</li>
+        <li>Cognito sign-in → API Gateway (Cognito authorizer) → 5 Lambda functions (Node.js 22, arm64)</li>
+        <li>DynamoDB single-table design with per-trip roles (viewer / editor)</li>
+        <li>Direct-to-S3 uploads and downloads with pre-signed URLs, multi-GB videos supported</li></ul></div>
+      <div><h4>DevOps &amp; security</h4><ul>
+        <li>Azure DevOps monorepo with separate YAML pipelines for front end and back end</li>
+        <li>OIDC federation to AWS (AssumeRoleWithWebIdentity): zero static access keys</li>
+        <li>Deploys via S3 sync + CloudFront invalidation and Lambda UpdateFunctionCode</li>
+        <li>Least-privilege IAM, encryption, S3 versioning and DynamoDB point-in-time recovery</li></ul></div>
+      <div><h4>Cost &amp; what's next</h4><ul>
+        <li>Fully serverless: pay per request, nothing idling</li>
+        <li>S3 Intelligent-Tiering keeps storage costs low for rarely opened memories</li>
+        <li>Graviton (arm64) Lambdas for better price-performance</li>
+        <li>Next: thumbnails, bulk uploads and infrastructure as code</li></ul>
+        <div class="tags" style="margin-top:12px"><span class="tag">S3</span><span class="tag">CloudFront</span><span class="tag">Cognito</span><span class="tag">API Gateway</span><span class="tag">Lambda</span><span class="tag">DynamoDB</span><span class="tag">Azure DevOps</span><span class="tag">OIDC</span></div></div>
+    </div>
+  </article>
   <div class="pgrid" id="pgrid"></div>
 </div></section>
 
@@ -231,12 +274,12 @@ const tags=a=>`<div class="tags">${a.map(x=>`<span class="tag">${esc(x)}</span>`
 /* ---------- architecture diagram ---------- */
 const N=[
  {id:'users',x:0,y:.42,t:'Users',s:'web & mobile',d:{lab:'Entry point',h:'Thousands of users across cities',b:['Client apps in Node.js, Angular, React and Laravel served to users across multiple offices and cities.','During a DR exercise for a financial client, switched traffic for thousands of users with a DNS cutover instead of new URLs.']}},
- {id:'edge',x:.25,y:.42,t:'Route 53',s:'CloudFront · TLS',d:{lab:'Edge',h:'DNS, CDN and TLS',b:['Managed Route 53 domain routing and CloudFront CDN for multiple client environments, including static sites on S3.','Implemented and renewed SSL/TLS certificates; multi-certificate SNI on a single HTTPS listener.']}},
- {id:'waf',x:.5,y:.42,t:'AWS WAF + ALB',s:'L7 protection',d:{lab:'Security',h:'WAF in front of every ALB',b:['Designed AWS WAF managed and custom rules on ALB to block malicious IPs and bot traffic.','Host-based listener rules route several subdomains through one ALB; instances only accept traffic from the ALB security group.']}},
- {id:'k8s',x:.75,y:.42,t:'EKS · AKS',s:'20+ services',d:{lab:'Compute',h:'Kubernetes for 20+ microservices',b:['Migrated legacy workloads to containers and ran blue-green deployments on AKS and EKS.','Standardised DevOps playbooks, reducing Kubernetes workload failures by 40%.','Also ECS, EC2 Auto Scaling, Lambda and Azure Functions / App Service.']}},
- {id:'db',x:1,y:.42,t:'RDS · MongoDB',s:'SQL Server · PG',d:{lab:'Data',h:'Databases that survive bad days',b:['Hardened RDS (MS SQL Server) with automated backups, replication, option and subnet groups.','Recovered MongoDB 4.2 from raw WiredTiger files on a crashed disk with no backups, then upgraded to MongoDB 7 — zero data loss.']}},
- {id:'git',x:.5,y:.84,t:'CI pipelines',s:'Jenkins · GitLab · ADO',d:{lab:'Delivery',h:'CI/CD with guardrails',b:['Jenkins and Azure DevOps pipelines for 20+ Dockerized services, integrating Terraform, Helm and AWS CDK.','Migrated every repo from Bitbucket to self-hosted GitLab; SonarQube and Gitleaks gates on every run, approval gates for production.','Enforced branch policies, mandatory PR approvals and no policy bypass.']}},
- {id:'argo',x:.75,y:.84,t:'Argo CD · Flux',s:'GitOps',d:{lab:'GitOps',h:'Every release is a Git commit',b:['Introduced GitOps with Argo CD and Flux: version-controlled releases, automated rollbacks and audit-ready change history across all environments.']}},
+ {id:'edge',x:.25,y:.42,t:'DNS · CDN',s:'Route 53 · Azure DNS',s2:'Cloudflare · GoDaddy',d:{lab:'Edge',h:'DNS, CDN and TLS across providers',b:['Managed DNS across AWS Route 53, Azure DNS zones, Cloudflare and GoDaddy: records, domain routing and cutovers for multiple client environments.','CloudFront and Cloudflare in front of applications, including static sites on S3.','Implemented and renewed SSL/TLS certificates; multi-certificate SNI on a single HTTPS listener.']}},
+ {id:'waf',x:.5,y:.42,t:'WAF + L7 LB',s:'AWS ALB + WAF',s2:'App Gateway + AGIC',d:{lab:'Security',h:'A web application firewall in front of every app',b:['AWS: WAF managed and custom rules on ALB to block malicious IPs, bot traffic and OWASP Top 10 patterns; host-based listener rules route several subdomains through one ALB, with instances accepting traffic only from the ALB security group.','Azure: Application Gateway with WAF enabled, and the Application Gateway Ingress Controller (AGIC) on AKS so Kubernetes Ingress resources drive gateway routing.']}},
+ {id:'k8s',x:.75,y:.42,t:'EKS · AKS',s:'100+ services',s2:'rolling updates',d:{lab:'Compute',h:'Kubernetes for 100+ microservices',b:['Migrated legacy workloads to containers on AKS and EKS, shipped mostly with rolling-update deployments for zero-downtime releases.','Standardised DevOps playbooks, reducing Kubernetes workload failures by 40%.','Also ECS, EC2 Auto Scaling, Lambda and Azure Functions / App Service.']}},
+ {id:'db',x:1,y:.42,t:'SQL · MongoDB',s:'AWS RDS · Azure DB',s2:'PG · MySQL · MSSQL',d:{lab:'Data',h:'PostgreSQL, MySQL, SQL Server and MongoDB',b:['Ran PostgreSQL, MySQL and MS SQL Server on AWS RDS and Azure managed databases (including Azure SQL), plus MongoDB.','Hardened RDS SQL Server with automated backups, replication, option and subnet groups.','Recovered MongoDB 4.2 from raw WiredTiger files on a crashed disk with no backups, then upgraded to MongoDB 7 — zero data loss.']}},
+ {id:'git',x:.5,y:.84,t:'CI pipelines',s:'Jenkins · GitLab',s2:'Azure DevOps',d:{lab:'Delivery',h:'CI/CD with guardrails',b:['Jenkins and Azure DevOps pipelines for 100+ Dockerized services, integrating Terraform, Helm and AWS CDK.','Migrated every repo from Bitbucket to self-hosted GitLab; SonarQube and Gitleaks gates on every run, approval gates for production.','Enforced branch policies, mandatory PR approvals and no policy bypass.']}},
+ {id:'argo',x:.75,y:.84,t:'Release',s:'Azure Pipelines',s2:'Jenkins · Argo CD',d:{lab:'Release',h:'Controlled releases to every environment',b:['Release pipelines in Azure DevOps (Azure Pipelines) and Jenkins promote builds INT → Staging → Production, with approval gates before production.','Introduced GitOps with Argo CD and Flux: version-controlled releases, automated rollbacks and audit-ready change history.']}},
  {id:'obs',x:1,y:.1,t:'Prometheus',s:'Grafana · Loki',d:{lab:'Observability',h:'See it before users do',b:['Centralised monitoring, logging and alerting with Prometheus, Grafana, Loki and CloudWatch to track service-health KPIs and cut MTTR.','Production incidents closed with root-cause analysis; runbooks and SOPs kept for on-call and audits.']}},
  {id:'dr',x:1,y:.84,t:'DR site',s:'failover drills',d:{lab:'Resilience',h:'DR drills that actually get run',b:['Led a DR activity for a financial client: .NET on IIS, ~10 SQL Server databases and an Oracle DB failing over to AWS.','Validated failover and failback; multi-account, multi-region AWS sustaining 99.98% uptime.']}}
 ];
@@ -248,7 +291,7 @@ function show(id){sel=id;const d=N.find(n=>n.id===id).d;
   svg.querySelectorAll('g.n').forEach(g=>g.querySelector('rect').setAttribute('stroke',g.dataset.id===id?'#e3120b':'currentColor'));
   svg.querySelectorAll('g.n').forEach(g=>g.querySelector('rect').setAttribute('stroke-width',g.dataset.id===id?3:1.5));}
 const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight,nar=W<600;
-  const bw=nar?W*.3:Math.min(150,(W-24)/5.6),bh=nar?50:58,fs=nar?11:13;
+  const bw=nar?W*.3:Math.min(150,(W-24)/5.6),bh=nar?60:68,fs=nar?11:13;
   const P=n=>nar?{x:W*(n.y<.3?.18:n.y<.6?.5:.82),y:H*(.07+n.x*.86)}:{x:bw/2+12+n.x*(W-bw-24),y:H*(.1+n.y*.78)};
   const col=getComputedStyle(document.body).color;
   let o=`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2e6f8e"/></marker></defs>`;
@@ -263,23 +306,23 @@ const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight,nar=W<600;
     if(!dash)o+=`<circle r="4" fill="#e3120b"><animateMotion dur="${2+Math.random()}s" repeatCount="indefinite" path="M${x1} ${y1}L${x2} ${y2}"/></circle>`;});
   N.forEach(n=>{const p=P(n);
     o+=`<g class="n" data-id="${n.id}" tabindex="0" role="button" aria-label="${esc(n.t)}"><rect x="${p.x-bw/2+3}" y="${p.y-bh/2+4}" width="${bw}" height="${bh}" fill="#2e6f8e" opacity=".18"/><rect x="${p.x-bw/2}" y="${p.y-bh/2}" width="${bw}" height="${bh}" fill="var(--node)" stroke="currentColor" stroke-width="1.5"/>
-    <text x="${p.x}" y="${p.y-3}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="${col}">${esc(fit(n.t,bw,fs))}</text><text x="${p.x}" y="${p.y+14}" text-anchor="middle" font-size="${fs-1}" fill="#2e6f8e">${esc(fit(n.s,bw,fs-1))}</text></g>`;});
+    <text x="${p.x}" y="${p.y-(n.s2?10:4)}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="${col}">${esc(fit(n.t,bw,fs))}</text><text x="${p.x}" y="${p.y+(n.s2?8:13)}" text-anchor="middle" font-size="${fs-1}" fill="#2e6f8e">${esc(fit(n.s,bw,fs-1))}</text>${n.s2?`<text x="${p.x}" y="${p.y+24}" text-anchor="middle" font-size="${fs-1}" fill="#2e6f8e">${esc(fit(n.s2,bw,fs-1))}</text>`:''}${n.s3?`<text x="${p.x}" y="${p.y+(bh/2)+16}" text-anchor="middle" font-size="${fs-1}" fill="#2e6f8e">+ ${esc(n.s3)}</text>`:''}</g>`;});
   svg.innerHTML=o;svg.style.color=col;show(sel);
   if(matchMedia('(prefers-reduced-motion: reduce)').matches&&svg.pauseAnimations)svg.pauseAnimations();};
-function fit(t,w,f){const m=Math.floor((w-12)/(f*.56));return t.length>m?t.slice(0,m-1)+'…':t}
+function fit(t,w,f){const m=Math.floor((w-10)/(f*.55));return t.length>m+2?t.slice(0,m-1)+'…':t}
 svg.addEventListener('click',e=>{const g=e.target.closest('g.n');if(g)show(g.dataset.id)});
 svg.addEventListener('keydown',e=>{const g=e.target.closest('g.n');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(g.dataset.id)}});
 const ro=new ResizeObserver(draw);ro.observe(svg);
 
 /* ---------- impact ---------- */
-const I=[['99.98%','uptime on multi-account, multi-region AWS'],['20+','Dockerized microservices on CI/CD'],['40%','fewer Kubernetes workload failures'],['40%','reduction in security risk'],['25%','lower hosting cost after AWS migration'],['15%','cloud cost savings']];
+const I=[['99.98%','uptime on multi-account, multi-region AWS'],["100+","Dockerized microservices on CI/CD"],['40%','fewer Kubernetes workload failures'],['40%','reduction in security risk'],['25%','lower hosting cost after AWS migration'],['15%','cloud cost savings']];
 document.getElementById('imp').innerHTML=I.map(([b,s])=>`<div class="imp"><b>${b}</b><span>${s}</span></div>`).join('');
 
 /* ---------- experience ---------- */
 const X=[
- ['Kubernetes, GitOps &amp; delivery',['Designed Jenkins and Azure DevOps pipelines for <strong>20+ Dockerized microservices</strong> (Node.js, Angular, React, Laravel) with Terraform, Helm and AWS CDK.','Introduced <strong>GitOps with Argo CD and Flux</strong>: version-controlled releases, automated rollbacks, audit-ready history.','Migrated legacy workloads to containers with <strong>blue-green deployments on AKS and EKS</strong>; playbooks cut workload failures by 40%.','Enforced branch policies and mandatory PR approvals; ran an on-prem GitLab server as primary SCM.']],
+ ['Kubernetes, GitOps &amp; delivery',['Designed Jenkins and Azure DevOps pipelines for <strong>100+ Dockerized microservices</strong> (Node.js, Angular, React, Laravel) with Terraform, Helm and AWS CDK.','Introduced <strong>GitOps with Argo CD and Flux</strong>: version-controlled releases, automated rollbacks, audit-ready history.','Migrated legacy workloads to containers on <strong>AKS and EKS</strong> with rolling-update releases; playbooks cut workload failures by 40%.','Enforced branch policies and mandatory PR approvals; ran an on-prem GitLab server as primary SCM.']],
  ['Reliability, observability &amp; incidents',['Built monitoring, logging and alerting with <strong>Prometheus, Grafana, Loki and CloudWatch</strong> to detect anomalies early and cut MTTR.','Architected and secured multi-account AWS environments sustaining <strong>99.98% uptime</strong>.','Executed <strong>DR drills</strong> validating failover and failback; RCA for production incidents; runbooks and SOPs for on-call and audits.','Restored MongoDB from WiredTiger files after an OS crash — <strong>zero permanent data loss</strong>.']],
- ['Infrastructure as Code &amp; platform',['Provisioned AWS and Azure with <strong>Terraform and CloudFormation</strong>: EC2, EKS, ECS, ECR, RDS, Lambda, VPC, Route 53, AKS, Functions, App Service, ACR, Private Endpoints.','Managed VPC networking, ALB/NLB, NGINX/Apache reverse proxies, domain routing and CloudFront.','Migrated an on-prem operations portal to AWS (ECS, ELB, VPC, Route 53); enterprise moves cut hosting cost by <strong>25%</strong>.','Python, Bash and PowerShell automation for provisioning, cluster ops, Azure SQL diagnostics and repo audits.']],
+ ['Infrastructure as Code &amp; platform',['Provisioned AWS and Azure with <strong>Terraform and CloudFormation</strong>: EC2, EKS, ECS, ECR, RDS, Lambda, VPC, Route 53, AKS, Functions, App Service, ACR, Private Endpoints.','Managed VPC networking, ALB/NLB, NGINX/Apache reverse proxies, CloudFront, and DNS across Route 53, Azure DNS, Cloudflare and GoDaddy.','Migrated an on-prem operations portal to AWS (ECS, ELB, VPC, Route 53); enterprise moves cut hosting cost by <strong>25%</strong>.','Python, Bash and PowerShell automation for provisioning, cluster ops, Azure SQL diagnostics and repo audits.']],
  ['Security, compliance &amp; cost',['IAM least privilege, cross-account access, KMS, Secrets Manager, SSL/TLS and private-endpoint isolation — <strong>40% lower security risk</strong>.','AWS WAF managed and custom rules on ALB against malicious IPs and bots; hardened RDS SQL Server.','<strong>15% cloud savings</strong>: Reserved Instances, EBS gp2→gp3, EC2 t2/t3a→t4g Graviton, right-sizing, auto-shutdown of idle and non-prod.','Also: Proxmox virtualisation for internal servers, and a Yahoo Mail → Microsoft 365 migration with minimal downtime.']]
 ];
 document.getElementById('pillars').innerHTML=X.map(([h,b])=>`<div class="pil"><h3>${h}</h3><ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
@@ -328,17 +371,38 @@ document.getElementById('wl').innerHTML=W.map(([d,t,x,s])=>`<a href="${M+s}" tar
 /* ---------- skills & certs ---------- */
 const S=[
  ['AWS',['EC2','EKS','ECS','ECR','Lambda','S3','RDS','VPC','IAM','KMS','Route 53','CloudFront','WAF','ALB/NLB','Auto Scaling','CloudFormation','CDK']],
- ['Azure',['AKS','App Service','Application Gateway WAF','ACR','Private Endpoints','VNet / NSG','Key Vault','Entra ID','Cosmos DB','Blob Storage','Defender for Cloud','Bastion','Functions','Azure SQL']],
- ['Kubernetes & GitOps',['Kubernetes','Docker','Helm','Argo CD','Flux','Blue-green','Docker Swarm','RabbitMQ Operator']],
+ ['Azure',['AKS','App Service','Application Gateway WAF','AGIC','ACR','Private Endpoints','VNet / NSG','Azure DNS zones','Key Vault','Entra ID','Cosmos DB','Blob Storage','Defender for Cloud','Bastion','Functions','Azure SQL']],
+ ['Kubernetes & GitOps',['Kubernetes','Docker','Helm','Argo CD','Flux','Rolling updates','Docker Swarm','RabbitMQ Operator']],
  ['IaC, CI/CD & DevSecOps',['Terraform','Ansible','Jenkins','Azure Pipelines','GitHub Actions','GitLab','SonarQube','Trivy','Gitleaks','Maven']],
  ['Observability & ops',['Prometheus','Grafana','Loki','CloudWatch','Application Insights','Azure Monitor','Incident response','RCA','DR drills']],
- ['Scripting, data & OS',['Python','Bash','PowerShell','MongoDB','MySQL','PostgreSQL','MS SQL Server','NGINX','Apache','Proxmox','Linux','Windows Server']]
+ ['DNS, CDN & web',['Route 53','Azure DNS','Cloudflare','GoDaddy','CloudFront','NGINX','Apache','SSL/TLS']],
+ ['Scripting, data & OS',['Python','Bash','PowerShell','MongoDB','MySQL','PostgreSQL','MS SQL Server','Proxmox','Linux','Windows Server']]
 ];
 document.getElementById('sk').innerHTML=S.map(([h,t])=>`<div><h3>${h}</h3>${tags(t)}</div>`).join('');
 const badge=c=>`<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 2l17 9v22l-17 9-17-9V11z" fill="${c}"/><path d="M15 22l5 5 9-10" stroke="#fff" stroke-width="3" fill="none"/></svg>`;
 const CE=[['#e3120b','AWS Certified Solutions Architect – Associate','Amazon Web Services · Feb 2025 – Feb 2028 · ID 894487fd0588431b9f870bd5e4e619af'],['#e3120b','Red Hat Enterprise Linux Automation with Ansible (RH294)','Red Hat · Dec 2022'],['#2e6f8e','AWS Cloud Solutions Architect Specialization','Coursera · Apr 2023'],['#2e6f8e','AWS Cloud Enablement Training','LinuxWorld Informatics · Mar 2023'],['#2e6f8e','PCAP: Programming Essentials in Python','Cisco · Jul 2023'],['#2e6f8e','ARTH – The School of Technologies','LinuxWorld Informatics'],['#4d5a60','Object Oriented Programming in Java','Coursera · Nov 2022'],['#4d5a60','Product Design, Prototyping and Testing','edX verified · Nov 2022'],['#121212','B.Tech, 2020 – 2024','Shri Ramdeobaba College of Engineering and Management, Nagpur']];
 document.getElementById('certs').innerHTML=CE.map(([c,b,s])=>`<div class="cert">${badge(c)}<div><b>${b}</b><span>${s}</span></div></div>`).join('');
 
+
+/* ---------- trip-vault diagram ---------- */
+const TV={browser:['Browser','React + TS'],cf:['CloudFront','OAC'],s3f:['S3 front end','private'],cog:['Cognito','user pool'],api:['API Gateway','Cognito authorizer'],lam:['Lambda ×5','Node 22 · arm64'],ddb:['DynamoDB','single table'],s3t:['S3 trip files','private · versioned'],ado:['Azure DevOps','OIDC → IAM role']};
+const TVW={browser:[.08,.48],cf:[.3,.2],s3f:[.52,.2],cog:[.3,.8],api:[.52,.48],lam:[.74,.48],ddb:[.92,.48],s3t:[.74,.82],ado:[.92,.2]};
+const TVN={browser:[.5,.05],cf:[.18,.2],s3f:[.18,.36],cog:[.82,.2],api:[.5,.36],lam:[.5,.54],ddb:[.82,.54],s3t:[.18,.7],ado:[.5,.9]};
+const TVE=[['browser','cf','HTTPS'],['cf','s3f','OAC'],['browser','cog','1 · sign in'],['browser','api','2 · API call + JWT'],['api','lam',''],['lam','ddb',''],['lam','s3t','signs URLs',1],['browser','s3t','3 · pre-signed upload / download'],['ado','s3f','s3 sync + invalidate',1],['ado','lam','UpdateFunctionCode',1]];
+const tvs=document.getElementById('tvd');
+const tvdraw=()=>{const W=tvs.clientWidth,H=tvs.clientHeight,nar=W<600,pos=nar?TVN:TVW;
+  const bw=nar?W*.3:Math.min(140,(W-24)/7),bh=50,col=getComputedStyle(document.body).color;
+  const P=k=>({x:pos[k][0]*W,y:pos[k][1]*H});
+  let o=`<defs><marker id="tva" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2e6f8e"/></marker></defs>`,lab='';
+  TVE.forEach(([f,t,l,d])=>{const p=P(f),q=P(t);let x1=p.x,y1=p.y,x2=q.x,y2=q.y;
+    const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,sx=(bw/2+4)/Math.abs(ux||1e-9),sy=(bh/2+4)/Math.abs(uy||1e-9),off=Math.min(sx,sy);
+    x1+=ux*off;y1+=uy*off;x2-=ux*off;y2-=uy*off;
+    o+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#2e6f8e" stroke-width="2" ${d?'stroke-dasharray="5 5"':''} marker-end="url(#tva)"/>`;
+    if(l&&!nar){const mx=(x1+x2)/2,my=(y1+y2)/2,tw=l.length*6.2+10;lab+=`<rect x="${mx-tw/2}" y="${my-9}" width="${tw}" height="18" fill="var(--bg)"/><text x="${mx}" y="${my+4}" text-anchor="middle" font-size="11" fill="#2e6f8e">${esc(l)}</text>`;}});
+  Object.keys(TV).forEach(k=>{const p=P(k),[t,s]=TV[k],hl=k==='ado';
+    o+=`<rect x="${p.x-bw/2+3}" y="${p.y-bh/2+4}" width="${bw}" height="${bh}" fill="#2e6f8e" opacity=".18"/><rect x="${p.x-bw/2}" y="${p.y-bh/2}" width="${bw}" height="${bh}" fill="var(--node)" stroke="${hl?'#e3120b':col}" stroke-width="${hl?2.5:1.5}"/><text x="${p.x}" y="${p.y-3}" text-anchor="middle" font-size="13" font-weight="600" fill="${col}">${esc(fit(t,bw,13))}</text><text x="${p.x}" y="${p.y+14}" text-anchor="middle" font-size="11" fill="#2e6f8e">${esc(fit(s,bw,11))}</text>`;});
+  tvs.innerHTML=o+lab;};
+const tvro=new ResizeObserver(tvdraw);tvro.observe(tvs);
 /* ---------- contact ---------- */
 document.getElementById('mail').addEventListener('click',async()=>{const t=document.getElementById('mailt');try{await navigator.clipboard.writeText('mrunalugemuge@gmail.com');t.textContent='Copied to clipboard'}catch(e){t.textContent='mrunalugemuge@gmail.com'}setTimeout(()=>t.textContent='mrunalugemuge@gmail.com · click to copy',2500)});
 document.getElementById('yr').textContent=new Date().getFullYear();
