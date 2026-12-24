@@ -1,0 +1,3 @@
+aws-*  AWS Architecture Icons (aws.amazon.com/architecture/icons), for architecture diagrams.
+az-*   Microsoft Azure architecture icons (learn.microsoft.com/azure/architecture/icons). Microsoft permits them in architectural diagrams, training materials and documentation. Do not modify.
+Others: project logos, trademarks of their owners.
