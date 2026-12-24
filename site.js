@@ -282,9 +282,18 @@ azshow('paks');
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));const d=t&&t.closest('details');if(d)d.open=true});
 /* ---------- contact ---------- */
 document.getElementById('mail').addEventListener('click',async()=>{const t=document.getElementById('mailt');try{await navigator.clipboard.writeText('mrunalugemuge@gmail.com');t.textContent='Copied to clipboard'}catch(e){t.textContent='mrunalugemuge@gmail.com'}setTimeout(()=>t.textContent='mrunalugemuge@gmail.com · click to copy',2500)});
+/* motion: skipped entirely when the visitor prefers reduced motion */
+if(matchMedia('(prefers-reduced-motion: no-preference)').matches){
+  document.querySelectorAll('#imp b').forEach(b=>{const end=b.textContent,m=end.match(/^([\d.]+)(.*)$/);if(!m||+m[1]<10)return;const dp=(m[1].split('.')[1]||'').length,t0=performance.now();
+    const f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/1300)),e=1-Math.pow(1-k,3);b.textContent=k<1?(m[1]*e).toFixed(dp)+m[2]:end;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+  const rv=[...document.querySelectorAll('.proof a,.pipe,.ph1,.ph2,.pil,.tv,.case,.sr,.arch,.pr,.cr,.yg')];
+  const ro2=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach((e,i)=>{const x=e.target;x.style.setProperty('--d',Math.min(i,5)*80+'ms');x.classList.add('in');ro2.unobserve(x);setTimeout(()=>{x.classList.remove('rv','in');x.style.removeProperty('--d')},1300)}),{rootMargin:'0px 0px -6% 0px'});
+  rv.forEach(x=>{x.classList.add('rv');ro2.observe(x)});
+}
 /* highlight the section being read in the top bar */
 const nl=[...document.querySelectorAll('nav .links a')],io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nl.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 nl.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));if(t)io.observe(t)});
+['top','pipeline'].forEach(i=>io.observe(document.getElementById(i)));
 document.getElementById('yr').textContent=new Date().getFullYear();
 document.documentElement.classList.add('js');
 }
