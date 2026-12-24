@@ -4,16 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mrunal Ugemuge · Cloud &amp; DevOps</title>
-<meta name="claude:search" content="A personal portfolio website for a DevOps and cloud engineer. Visitors explore an interactive cloud architecture diagram where clicking each component reveals the work done there, then read impact figures, work experience, case studies, projects, technical articles, certifications and contact links. It looks like a newspaper's leader page with slate panels, red accents and serif headlines. Also called a resume site, engineering portfolio or personal homepage.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="claude:search" content="A personal portfolio website for a DevOps and cloud engineer. Visitors explore an interactive cloud architecture diagram where clicking each component reveals the work done there, then read impact figures, work experience, case studies, projects, technical articles, certifications and contact links. It has a deep navy opening screen, blue accents, service logos and rounded cards. Also called a resume site, engineering portfolio or personal homepage.">
 <style>
-/* VOICE: a senior engineer's case file — specific, measured, every number from the resume.
-   IDEA: the page is a cloud architecture review; the hero IS the production diagram Mrunal runs.
-   PICTURE: interactive AWS/Azure architecture (DNS → WAF/ALB → EKS/AKS ← GitOps, RDS → DR, observability); click a box to see the work.
-   COLOUR and TYPE: white, ink #121212, red #e3120b tab/accent, slate #2e6f8e fields, pale #e3ecf0 panels; night #10191e. Source Serif 4 + Inter.
-   LAYOUT: red tab top-left, full-width headline, diagram + detail panel, rule-divided panels on one baseline. */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e9eef0);--mut:light-dark(#4d5a60,#9fb0b8);--red:#e3120b;--sl:#2e6f8e;--pa:light-dark(#e3ecf0,#16242b);--line:light-dark(#c9d6dc,#284049);--node:light-dark(#fff,#0f1d23)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1226);--ink:light-dark(#0f1a3a,#eaeefc);--mut:light-dark(#515c7c,#a5b0d0);--red:light-dark(#2c49e8,#93a6ff);--sl:light-dark(#3f5bb5,#a3b5f7);--pa:light-dark(#eef2fd,#111b38);--line:light-dark(#d7def2,#28345c);--node:light-dark(#fff,#131e3f);--sh:light-dark(0 1px 2px #0f1a3a14,0 0 0 transparent),light-dark(0 10px 30px #0f1a3a12,0 0 0 transparent)}
 :root{--plate:light-dark(transparent,#fff)}
 .ic{width:26px;height:26px;object-fit:contain;flex:none;background:var(--plate);border-radius:3px}
 .ics{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
@@ -23,7 +16,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
+h1,h2,h3{font-family:Bricolage,system-ui,sans-serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
 h2{font-size:clamp(32px,4.4vw,46px)}h3{font-size:21px;line-height:1.2}
 a{color:inherit}.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
 .kick{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:14px;padding:4px 12px;margin-bottom:14px}
@@ -31,29 +24,17 @@ a{color:inherit}.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}.wrap{max-width
 html{scroll-padding-top:70px;scroll-behavior:smooth}:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .scroll{overflow-x:auto}.scroll a{flex:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style>
-</head>
-<body>
 
-<style>
 nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;padding:0 max(5vw,16px)}
 @media(max-width:640px){nav .links{margin-left:0;width:100%;border-top:1px solid var(--line)}nav .links a{min-height:44px}nav .me{min-height:48px}}
-nav .me{font:700 19px "Source Serif 4",serif;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:10px;min-height:56px}
+nav .me{font:700 19px Bricolage,system-ui,sans-serif;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:10px;min-height:56px}
 nav .me span{display:flex;flex-direction:column;line-height:1.2;padding:8px 0}nav .me small{font:500 13px Inter,sans-serif;color:var(--mut);white-space:normal}
 nav .me i{width:12px;height:22px;background:var(--red);display:inline-block}
 nav .links{display:flex;gap:18px;margin-left:auto}
 nav .links a{text-decoration:none;font-size:15px;font-weight:500;color:var(--mut);min-height:56px;display:flex;align-items:center;white-space:nowrap}
 nav .links a:hover{color:var(--ink)}
-</style>
-<nav><div class="wrap">
-  <a class="me" href="#top"><i></i><span>Mrunal Ugemuge<small>Cloud &amp; DevOps Engineer · AWS Certified Solutions Architect – Associate</small></span></a>
-  <div class="links scroll">
-    <a href="#experience">Experience</a><a href="#timeline">Timeline</a><a href="#cases">Work</a><a href="#projects">Projects</a><a href="#writing">Writing</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
-  </div>
-</div></nav>
 
-<style>
 .hero{background:var(--pa)}
 .hero .top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:28px}
 .hero h1{font-size:clamp(36px,4.6vw,56px)}
@@ -64,7 +45,7 @@ nav .links a:hover{color:var(--ink)}
 .btn.p{background:var(--red);border-color:var(--red);color:#fff}
 .btn:hover{transform:translateY(-1px)}
 .arch{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);background:var(--bg);border:1px solid var(--line)}
-.fig{position:relative;min-height:580px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig{position:relative;min-height:520px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .fig svg g.n{cursor:pointer}.fig svg g.n:focus{outline:none}
 .panel{border-left:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:10px}
 .panel .lab{font-size:13px;font-weight:600;color:var(--red)}
@@ -72,53 +53,25 @@ nav .links a:hover{color:var(--ink)}
 .panel li{margin-bottom:6px}
 .hint{font-size:13px;color:var(--mut);margin-top:auto}
 @media(max-width:860px){.hero .top,.arch{grid-template-columns:minmax(0,1fr)}.panel{border-left:0;border-top:1px solid var(--line)}.fig{min-height:680px}}
-</style>
-<header class="band hero" id="top"><div class="wrap">
-  <div class="top">
-    <div>
-      <span class="kick">DevOps &amp; Cloud Engineer</span>
-      <h1>I keep production fast, secure, reliable and cheap on AWS and Azure.</h1>
-      <img class="hb" src="certificates/aws-saa-badge.png" alt="AWS Certified Solutions Architect – Associate badge" style="margin-top:14px" onerror="this.remove()">
-      <div class="meta"><span><b>AWS Certified</b> Solutions Architect – Associate</span><span><b>2.5+ years</b> of experience</span><span>Pune, India</span></div>
-    </div>
-    <div>
-      <p class="sub" style="margin:0 0 16px">Cloud and DevOps engineer working across AWS and Azure. Skilled in Kubernetes (EKS/AKS), Docker, Terraform, Helm, Jenkins, Azure DevOps and GitOps, with monitoring in Prometheus and Grafana, cloud security, disaster recovery and cost optimisation.</p>
-      <div class="cta">
-        <a class="btn p" href="#contact">Get in touch</a>
-        <a class="btn" href="#azure-landscape">Current project</a>
-        <a class="btn" href="https://www.linkedin.com/in/mrunal-ugemuge/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="https://github.com/Mrunal00712" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </div>
-  </div>
-  <div class="arch">
-    <div class="fig"><svg id="dia" role="group" aria-label="Architecture I build and operate. Select a component to see the work behind it."></svg></div>
-    <div class="panel" aria-live="polite" id="panel"></div>
-  </div>
-</div></header>
 
-<style>
 .impact{background:var(--sl);color:#fff}
 .impact .wrap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0}
 .imp{padding:6px 18px;border-left:1px solid rgba(255,255,255,.3)}
 .imp:first-child{border-left:0;padding-left:0}
-.imp b{display:block;font:700 clamp(34px,4vw,48px)/1 "Source Serif 4",serif;white-space:nowrap}
+.imp b{display:block;font:700 clamp(34px,4vw,48px)/1 Bricolage,system-ui,sans-serif;white-space:nowrap}
 .imp span{font-size:14px;opacity:.9;display:block;margin-top:8px}
 @media(max-width:900px){.impact .wrap{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:24px}.imp:nth-child(4){border-left:0;padding-left:0}}
 @media(max-width:520px){.impact .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.imp{border-left:0;padding-left:0}}
-</style>
-<section class="band impact" aria-label="Impact"><div class="wrap" id="imp"></div></section>
 
-<style>
 .exp .head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:end;border-bottom:3px solid var(--ink);padding-bottom:16px;margin-top:20px}
-.exp .co{font:700 24px "Source Serif 4",serif}
+.exp .co{font:700 24px Bricolage,system-ui,sans-serif}
 .exp .dt{color:var(--mut);font-weight:500;white-space:nowrap}
 .ph1,.ph2{padding:26px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:12px 40px}
 .pd{font-weight:600;color:var(--red);font-size:15px}.exp .pt{margin-top:4px}
 .ph1 p,.ph2 p{margin:8px 0 0;color:var(--mut)}
 .cll{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px}
 .cll>div{border-left:3px solid var(--sl);padding-left:14px}.ph1 .cll>div{border-left-color:var(--red);grid-column:1/-1}.cll>.w{grid-column:1/-1}
-.cll b{display:block;font:700 19px/1.25 "Source Serif 4",serif}.cll small{display:block;color:var(--mut);font-size:14px;font-weight:500}
+.cll b{display:block;font:700 19px/1.25 Bricolage,system-ui,sans-serif}.cll small{display:block;color:var(--mut);font-size:14px;font-weight:500}
 .exp .wd{margin:36px 0 0;font-size:24px}
 @media(max-width:760px){.ph1,.ph2,.cll{grid-template-columns:minmax(0,1fr)}}
 .pillars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
@@ -127,28 +80,7 @@ nav .links a:hover{color:var(--ink)}
 .pil li{margin-bottom:8px}
 .pil li strong{color:var(--ink);font-weight:600}
 @media(max-width:760px){.pillars{grid-template-columns:minmax(0,1fr)}.exp .head{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band exp" id="experience"><div class="wrap">
-  <span class="kick">Experience</span>
-  <h2>Cloud and DevOps Engineer</h2>
-  <div class="head"><div><div class="co">Harrier Information Systems Pvt. Ltd.</div><div style="color:var(--mut)">Pune, India · cloud and DevOps for Harrier and its clients</div></div><div class="dt">Aug 2024 – Present</div></div>
-  <div class="ph1">
-    <div><div class="pd">June 2026 – present</div><h3 class="pt">Dedicated client engagement</h3><p>Full time, deployed on the client side.</p></div>
-    <div class="cll"><div><b>Financial-services client</b><small>Azure platform · AKS, SQL Managed Instance, Blob Storage, VMs, DR</small><p>Two AKS environments, production and non-production, with the databases, storage, virtual machines and disaster recovery behind them. <a href="#azure-landscape">See the project</a></p></div></div>
-  </div>
-  <div class="ph2">
-    <div><div class="pd">Aug 2024 – June 2026</div><h3 class="pt">Multiple client projects in parallel</h3><p>Handled the DevOps stack for several Harrier clients at once, moving between projects as each one needed.</p></div>
-    <div class="cll">
-      <div class="w"><b>DigiCompany</b><small>Compliance product used by banks and financial clients</small><p>Deployed inside each client's own environment for compliance, so client data stays with the client. I handled DevOps from development to client production with Jenkins, Docker, Apache and MongoDB, moved the code from Bitbucket to GitLab, and recovered one client's MongoDB database with 100% of its data.</p></div>
-      <div><b>ERP integration</b><small>SQL / ODBC proof of concept for a client</small><p>Built and demonstrated a CData linked-server proof of concept to the client.</p></div>
-      <div><b>AWS infrastructure and cloud operations</b><small>Harrier client environments</small><p>EC2, RDS, EKS, ECS, WAF and GuardDuty, with monitoring, DR drills and cost optimisation.</p></div>
-    </div>
-  </div>
-  <h3 class="wd">What I worked on</h3>
-  <div class="pillars" id="pillars"></div>
-</div></section>
 
-<style>
 .cases{background:var(--pa)}
 .cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
 .case{background:var(--bg);border-top:4px solid var(--sl);padding:24px;display:flex;flex-direction:column;gap:10px}
@@ -161,22 +93,11 @@ nav .links a:hover{color:var(--ink)}
 .case dt{font-weight:600;font-size:14px}.case dd{margin:0;color:var(--mut);font-size:15px}
 .case a.rd{font-weight:600;text-decoration:none;color:var(--red);margin-top:auto;min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:760px){.cgrid,.case.big{grid-template-columns:minmax(0,1fr)}}
-</style>
-<style>
+
 .tl .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
 .tlf{display:flex;flex-wrap:wrap;gap:8px}
 .tlf button{font:600 14px Inter,sans-serif;min-height:44px;padding:0 14px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
 .tlf button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.tlist{list-style:none;margin:28px 0 0;padding:0;position:relative}
-.tlist::before{content:"";position:absolute;left:7.2em;top:6px;bottom:6px;width:2px;background:var(--line)}
-.yr{font:700 26px "Source Serif 4",serif;padding:18px 0 6px;position:relative}
-.ti{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:0 1.6em;padding:12px 0;position:relative}
-.ti::before{content:"";position:absolute;left:calc(7.2em - 6px);top:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--c,#2e6f8e)}
-.ti .when{font-size:14px;color:var(--mut);padding-top:3px;text-align:right;padding-right:.4em}
-.ti .box{padding-left:.6em}
-.ti .cat{font-size:12px;font-weight:600;color:var(--c,#2e6f8e)}
-.ti h3{font-size:19px;margin:2px 0 2px}
-.ti .org{font-size:14px;color:var(--mut)}
 .ti ul{margin:8px 0 0;padding-left:18px;color:var(--mut);font-size:15px}
 .ti li{margin-bottom:4px}
 .ti .acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px;align-items:center}
@@ -184,18 +105,7 @@ nav .links a:hover{color:var(--ink)}
 .ti .acts a:hover,.ti .acts button:hover{color:var(--red)}
 .ti .acts a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
 .ti .pf{font-size:13px;color:var(--mut)}
-@media(max-width:600px){.tlist::before{left:6px}.yr{padding-left:28px}.ti{grid-template-columns:minmax(0,1fr);padding-left:28px}.ti::before{left:0}.ti .when{text-align:left;padding:0}.ti .box{padding:0}}
-</style>
-<section class="band tl" id="timeline"><div class="wrap">
-  <div class="top">
-    <div><span class="kick">Timeline</span><h2>From first Linux lab to production</h2>
-    <p class="sub">Every role, programme, project, certification and article with its dates, and links to the proof: code on GitHub, write-ups on Medium, live apps and credentials.</p></div>
-    <div class="tlf" id="tlf" role="group" aria-label="Filter timeline"></div>
-  </div>
-  <ol class="tlist" id="tlist"></ol>
-</div></section>
 
-<style>
 .az{margin-top:28px;margin-bottom:0}
 .azwrap{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(0,1fr);border-block:1px solid var(--line);margin-top:16px}
 .azmap{padding:24px;display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1fr) minmax(0,3fr);gap:20px 34px;align-items:stretch}
@@ -222,63 +132,7 @@ nav .links a:hover{color:var(--ink)}
 @media(max-width:760px){.azmap{grid-template-columns:minmax(0,1fr);padding:16px;gap:32px}.flow{grid-template-columns:minmax(0,1fr);gap:30px}.shared .row{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ar::after,.zone.ar::after{content:"↓";right:auto;left:50%;top:auto;bottom:-26px;transform:translateX(-50%)}
 .nd.ar::after{content:none}.flow .stack:not(:last-child){position:relative}.flow .stack:not(:last-child)::after{content:"↓";position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);font:600 20px/1 Inter,sans-serif;color:var(--mut)}}
-</style>
-<section class="band cases" id="cases"><div class="wrap">
-  <span class="kick">Featured work</span>
-  <h2>Production work, start to finish</h2>
-  <p class="sub">What the problem was, what I built and what changed.</p>
-  <article class="tv az" id="azure-landscape">
-    <div class="tvh">
-      <div>
-        <span class="kick">Current project · June 2026 – present</span>
-        <h3>Running two AKS environments on a hub-and-spoke Azure network</h3>
-        <p>For a financial-services client I work on the AKS clusters, SQL Managed Instance, Blob Storage, virtual machines and disaster recovery behind production and non-production.</p>
-      </div>
-      <div class="why"><b>How traffic flows:</b> users resolve through Cloudflare and enter a hub network with a highly available firewall pair. Traffic then crosses VNet peering to an Application Gateway with WAF, and on to AKS. Databases, registry and secrets are reached only through Private Endpoints.</div>
-    </div>
-    <div class="azwrap">
-      <div class="azmap" id="azmap" role="group" aria-label="Azure architecture. Select a component to read what it does.">
-        <div class="zone edge ar"><span class="zt">Outside Azure</span>
-          <button type="button" class="nd " data-n="users" aria-pressed="false"><b>Users</b>Cloudflare DNS</button><button type="button" class="nd " data-n="s3" aria-pressed="false"><b>Amazon S3</b>HTTPS traffic</button><button type="button" class="nd " data-n="vpn" aria-pressed="false"><b>Engineers</b>SSL VPN</button></div>
-        <div class="zone hub ar"><span class="zt">Hub VNet</span>
-          <button type="button" class="nd " data-n="fw" aria-pressed="false"><b>Firewall pair</b>HA, between external and internal load balancers</button><button type="button" class="nd " data-n="bas" aria-pressed="false"><b>Bastion host</b>admin access</button><button type="button" class="nd " data-n="ad" aria-pressed="false"><b>Identity</b>Entra ID + Active Directory</button></div>
-        <div class="spokes">
-          <div class="zone"><span class="zt">Production VNet · peered to hub</span><div class="flow">
-            <div class="stack"><button type="button" class="nd ar" data-n="pgw" aria-pressed="false"><b>App Gateway</b>WAF + load balancer</button><button type="button" class="nd " data-n="pacr" aria-pressed="false"><b>ACR + Key Vault</b>serves AKS, Private Endpoint</button></div>
-            <div class="stack"><button type="button" class="nd me ar" data-n="paks" aria-pressed="false"><b>AKS cluster</b>ingress, APIs, web app, RabbitMQ</button><button type="button" class="nd me" data-n="pvm" aria-pressed="false"><b>App VMs</b>search, licence, OCR</button></div>
-            <div class="stack"><button type="button" class="nd me" data-n="psql" aria-pressed="false"><b>SQL Managed Instance</b>via Private Endpoint</button><button type="button" class="nd " data-n="pmy" aria-pressed="false"><b>Azure MySQL</b>via Private Endpoint</button></div>
-          </div></div>
-          <div class="zone"><span class="zt">Non-production VNet · peered to hub</span><div class="flow">
-            <div class="stack"><button type="button" class="nd ar" data-n="dgw" aria-pressed="false"><b>App Gateway</b>WAF + load balancer</button><button type="button" class="nd " data-n="dacr" aria-pressed="false"><b>ACR + Key Vault</b>serves AKS, Private Endpoint</button></div>
-            <div class="stack"><button type="button" class="nd me ar" data-n="daks" aria-pressed="false"><b>AKS cluster</b>ingress, APIs, web app, RabbitMQ</button><button type="button" class="nd me" data-n="dvm" aria-pressed="false"><b>App VMs</b>search, OCR</button></div>
-            <div class="stack"><button type="button" class="nd " data-n="dsql" aria-pressed="false"><b>Azure SQL Database</b>via Private Endpoint</button><button type="button" class="nd " data-n="dmy" aria-pressed="false"><b>Azure MySQL</b>via Private Endpoint</button></div>
-          </div></div>
-        </div>
-        <div class="zone shared"><span class="zt">Storage, recovery and monitoring</span><div class="row">
-          <button type="button" class="nd me" data-n="blob" aria-pressed="false"><b>Blob Storage</b>object storage</button><button type="button" class="nd me" data-n="dr" aria-pressed="false"><b>DR for VMs</b>disaster recovery</button><button type="button" class="nd " data-n="mon" aria-pressed="false"><b>Monitoring</b>Prometheus, Azure Monitor, App Insights, Log Analytics</button><button type="button" class="nd " data-n="sec" aria-pressed="false"><b>Security and backup</b>Defender, Sentinel, Azure Backup</button></div></div>
-        <div class="key"><i></i><span>Marked in red: the services I work on most. Resource names are left out.</span></div>
-      </div>
-      <div class="panel" id="azpanel" aria-live="polite"></div>
-    </div>
-    <div class="cols">
-      <div><h4>Platform</h4><ul>
-        <li>Terraform for AKS, node pools, networking, ACR, Key Vault and Private Endpoints</li>
-        <li>Helm charts with rolling updates, HPA auto-scaling and namespace RBAC</li>
-        <li>Separate VNets for production and non-production, peered to one hub</li></ul></div>
-      <div><h4>Data, VMs and recovery</h4><ul>
-        <li>Azure SQL Managed Instance and Azure MySQL, reached over Private Endpoints</li>
-        <li>Azure Blob Storage for object data</li>
-        <li>Virtual machines for services outside the cluster, with disaster recovery</li></ul></div>
-      <div><h4>Delivery and monitoring</h4><ul>
-        <li>Azure DevOps pipelines: Trivy image scans, push to ACR, approval gates before production</li>
-        <li>Azure Repos with branch policies and mandatory PR reviews</li>
-        <li>Prometheus, Grafana, Azure Monitor and Application Insights for dashboards and alerts</li></ul></div>
-    </div>
-  </article>
-  <div class="cgrid" id="cgrid"></div>
-</div></section>
 
-<style>
 .ph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
 .filters{display:flex;flex-wrap:wrap;gap:8px}
 .filters button{font:600 14px Inter,sans-serif;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
@@ -304,10 +158,266 @@ nav .links a:hover{color:var(--ink)}
 .tv .cols ul{margin:0;padding-left:18px;color:var(--mut);font-size:15px}
 .tv .cols li{margin-bottom:6px}
 @media(max-width:860px){.tv .tvh,.tv .cols{grid-template-columns:minmax(0,1fr)}.tvfig{min-height:820px}}
+
+.writing{background:var(--sl);color:#fff}
+.writing .sub{color:rgba(255,255,255,.85)}
+.wl{margin-top:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.wl a{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid rgba(255,255,255,.3);text-decoration:none}
+.wl a:hover .t{text-decoration:underline;text-underline-offset:3px}
+.wl .d{font-size:14px;opacity:.8;white-space:nowrap}
+.wl .t{font:600 19px/1.3 Bricolage,system-ui,sans-serif}
+.wl .x{display:block;font:14px Inter,sans-serif;opacity:.85;margin-top:4px}
+.wl a[hidden]{display:none}
+.wmore{grid-column:1/-1;justify-self:start;margin-top:18px;min-height:46px;padding:0 20px;font:600 15px Inter,sans-serif;color:#fff;background:transparent;border:2px solid #fff;cursor:pointer}
+.wmore:hover{background:#fff;color:var(--sl)}
+@media(max-width:760px){.wl{grid-template-columns:minmax(0,1fr)}}
+
+.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px;margin-top:24px}
+.sk>div{border-top:3px solid var(--ink);padding:14px 0 22px}
+.sk h3{font-size:18px;margin-bottom:10px}
+.certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
+.cert{background:var(--pa);padding:20px;display:flex;gap:14px;align-items:flex-start}
+.cert svg{flex:none}
+.cert b{display:block;font:700 18px/1.25 Bricolage,system-ui,sans-serif}
+.cert span{color:var(--mut);font-size:14px}
+.cert span{overflow-wrap:anywhere}.cert .vf{display:flex;width:fit-content;min-height:44px;align-items:center;font-weight:600;font-size:15px;text-underline-offset:3px;text-decoration-color:var(--red)}.cert .vf:hover{color:var(--red)}
+.tch{font-size:26px;margin-top:44px}
+.tcl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin-top:18px}
+.tcl a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:14px 0;border-top:1px solid var(--line);text-decoration:none}
+.tcl b{display:block;font-weight:600;line-height:1.35}.tcl small{color:var(--mut);font-size:14px}
+.tcl .v{font-weight:600;font-size:15px;white-space:nowrap;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--red)}
+.tcl a:hover b,.tcl a:hover .v{color:var(--red)}
+@media(max-width:760px){.tcl{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.sk,.certs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:560px){.sk,.certs{grid-template-columns:minmax(0,1fr)}}
+
+.contact{background:#121212;color:#e9eef0}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.contact h2{font-size:clamp(36px,5vw,58px)}
+.contact p{color:#9fb0b8;max-width:46ch}
+.cl{display:grid;gap:10px}
+.cl a,.cl button{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:58px;padding:0 18px;border:1px solid #3a4a52;text-decoration:none;font:600 16px Inter,sans-serif;color:#e9eef0;background:transparent;cursor:pointer;text-align:left}
+.cl a:hover,.cl button:hover{border-color:var(--red)}
+.cl .nk{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:58px;padding:0 18px;border:1px solid #3a4a52;font:600 16px Inter,sans-serif}
+.cl small{font-weight:400;color:#9fb0b8;overflow-wrap:anywhere}
+footer{background:#121212;color:#7d8d94;font-size:14px;border-top:1px solid #2a363c;padding:18px max(5vw,16px)}
+@media(max-width:760px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* ---- condensed layout ---- */
+.kick{display:none}.tv .tvh .kick{display:inline-block}
+.band{padding-block:clamp(44px,6vw,84px)}
+nav .me img{width:38px;height:41px;object-fit:contain}
+.hero{background:#0e1a20;color:#eef3f5;padding:clamp(40px,6vw,80px) max(5vw,16px) clamp(28px,3vw,40px)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px 64px;align-items:center}
+.hid{display:flex;align-items:center;gap:22px}.hid img{width:96px;height:103px;object-fit:contain;flex:none}
+.hero h1{font-size:clamp(38px,5.4vw,68px);line-height:1}.role{margin:10px 0 0;font-size:clamp(17px,1.7vw,21px);font-weight:500;color:#a9c6d3}
+.tagl{font:600 clamp(22px,2.3vw,29px)/1.3 Bricolage,system-ui,sans-serif;margin:28px 0 0;max-width:24em;text-wrap:balance}
+.hm{margin:14px 0 26px;color:#a9b9c0;font-size:15px}
+.hero .btn{border-color:#5d737e}.hero .btn.p{border-color:var(--red)}.hero .btn:hover{border-color:#fff}
+.impact{background:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 32px}
+.impact .imp,.impact .imp:first-child,.impact .imp:nth-child(4){border:0;border-top:1px solid #38505c;padding:14px 0 0}
+.imp b{font-size:clamp(34px,3.6vw,48px)}.imp span{color:#b9c8ce;opacity:1}
+.strip{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px}
+.strip li{background:#fff;color:#121212;border-radius:6px;padding:12px 4px 9px;display:grid;justify-items:center;gap:7px;font-size:12px;font-weight:500;text-align:center}
+.strip img{width:34px;height:34px;object-fit:contain}
+.archs{background:var(--pa)}.archs .arch{margin-top:24px}
+.exp .head{margin-top:14px}
+.rm>summary{cursor:pointer;list-style:none;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--red)}
+.rm>summary::-webkit-details-marker{display:none}.rm>summary:hover{color:var(--red)}.rm[open]>summary .o,.rm:not([open])>summary .c{display:none}
+.rm ul{margin:4px 0 10px;padding-left:18px;color:var(--mut);font-size:15px}.rm li{margin-bottom:6px}
+.rm.wide>summary{margin:6px 24px}.flowp{margin:0 24px 4px;color:var(--mut);max-width:80ch}.flowp b{color:var(--ink)}
+.more{min-height:46px;padding:0 20px;margin-top:22px;font:600 15px Inter,sans-serif;color:var(--ink);background:transparent;border:2px solid var(--ink);cursor:pointer}.more:hover{background:var(--ink);color:var(--bg)}.more[hidden]{display:none}
+.tv .tvh{grid-template-columns:minmax(0,1fr)}.tv .tvh p{max-width:70ch}
+.pil{padding:20px 0 10px}.pil>p{margin:8px 0 0;color:var(--mut)}
+.case.big{display:flex}.case .oc{color:var(--ink);font-size:17px;line-height:1.5}.case .rm dl{margin-bottom:10px}
+.panel{min-height:0}.panel>ul{margin:0}
+.stackmap{margin-top:28px;border-top:3px solid var(--ink)}
+.sr{display:grid;grid-template-columns:minmax(0,.8fr) repeat(3,minmax(0,2fr));gap:14px 28px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.sr.hd{position:relative;align-items:center;padding:14px 0}.sr.hd img{height:34px;max-width:64px;object-fit:contain;background:var(--plate);border-radius:4px}.sr.hd span{display:flex;align-items:center;gap:10px;font-weight:600}
+.sr>h3{font-size:19px;padding-top:2px}.sr .svc{margin:0;font-size:14px;gap:10px 18px}.sr .svc .ic{width:28px;height:28px}.sr .cl0{display:none}
+.also{margin-top:20px}
+.creds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:28px 0 14px}
+.cr{background:var(--bg);border:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:8px}.credsec{background:var(--pa)}
+.cr .lg{height:112px;display:flex;align-items:center}.cr .lg img{max-height:104px;max-width:150px;object-fit:contain}.cr .lg img:not([src*=badge]){background:#fff;border-radius:4px;padding:4px}
+.cr h3{font-size:19px}.cr p{margin:0;color:var(--mut);font-size:15px}.cr a{font-weight:600;font-size:15px;min-height:40px;display:inline-flex;align-items:center;text-underline-offset:4px;text-decoration-color:var(--red);margin-top:auto}.cr small{color:var(--mut);font-size:12px;overflow-wrap:anywhere}
+.tch{font-size:20px;margin-top:28px}.oth{columns:2}
+.ti .rm>summary{min-height:36px;font-size:14px}
+@media(max-width:1100px){.strip{grid-template-columns:repeat(6,minmax(0,1fr))}.creds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}.sr{grid-template-columns:minmax(0,1fr)}.sr.hd{display:none}.sr .cl0{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:8px}.sr .cl0 img{height:18px;max-width:34px;object-fit:contain;background:var(--plate)}}
+@media(max-width:560px){.strip{grid-template-columns:repeat(4,minmax(0,1fr))}.hid{gap:14px}.hid img{width:72px;height:78px}.creds{grid-template-columns:minmax(0,1fr)}.cr .lg{height:auto}.oth{columns:1}}
+
+/* ---- visual theme ---- */
+@font-face{font-family:Bricolage;src:url(fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+h1,h2{letter-spacing:-.02em}h2{font-size:clamp(32px,4vw,48px)}h3{letter-spacing:-.01em}
+nav{padding:0 max(5vw,16px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px)}nav .wrap{padding:0;max-width:1240px}
+.btn,.more,.wmore,.filters button,.tlf button{border-radius:999px;border-width:1.5px}
+.btn,.more,.wmore,.cr,.case,.cl a,.cl button,.strip li{transition:transform .2s,box-shadow .2s,border-color .2s,background .2s}
+.filters button,.tlf button,.more{border-color:var(--line)}.filters button:hover,.tlf button:hover{border-color:var(--ink)}
+.btn.p,.hero .btn.p{background:#3653f6;border-color:#3653f6;color:#fff}.btn.p:hover,.hero .btn.p:hover{background:#4c67ff;border-color:#4c67ff}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#0a1130}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 90% at 12% 10%,#2440c4aa,transparent 70%),radial-gradient(45% 70% at 95% 90%,#16337acc,transparent 70%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(#ffffff2e 1px,transparent 1.4px);background-size:26px 26px;mask-image:linear-gradient(100deg,transparent 25%,#000 100%)}
+.hid img{width:116px;height:auto;filter:drop-shadow(0 8px 26px #3c5cff99);animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-6px)}}
+.hero h1{font-weight:800;font-size:clamp(38px,5vw,66px);letter-spacing:-.03em}.role{color:#b9c7ff}.tagl{font-family:Bricolage,system-ui,sans-serif;font-weight:500;color:#fff}.hm{color:#b4bfe0}
+.hero .btn{border-color:#5667a8}
+.impact{gap:14px}.impact .imp,.impact .imp:first-child,.impact .imp:nth-child(4){border:1px solid #3a4b8f;border-radius:16px;background:#121c48cc;padding:18px 18px 16px}
+.imp b{color:#ffb648;font-weight:700;letter-spacing:-.03em;font-size:clamp(32px,3.1vw,42px)}.imp span{color:#cdd6f5;line-height:1.4}
+.strip li{border-radius:14px;color:#0f1a3a}.strip li:hover{transform:translateY(-4px)}
+.arch,.tv,.case,.cr{border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh)}.arch,.tv{overflow:hidden}
+.case,.case.big{border-top:1px solid var(--line);padding:26px}.case:hover,.cr:hover{transform:translateY(-3px);border-color:var(--red)}
+.case.big{background:#0f1a45;color:#fff;border-color:#0f1a45}.case.big .tg{color:#ffb648}.case.big .oc,.case.big summary{color:#e3e9ff}.case.big .rm>summary:hover,.case.big a.rd{color:#ffb648}.case.big dd{color:#c2ccee}
+.case .rm{margin-top:auto}
+.tag{border-radius:999px;padding:3px 11px}.case .tag,.pr .tag{background:var(--pa)}
+.nd{border-radius:10px;border-color:var(--line)}.nd.me{border:2px solid var(--red)}.nd[aria-pressed=true],.nd.me[aria-pressed=true]{background:#2c49e8;border-color:#2c49e8;color:#e3e9ff}.nd[aria-pressed=true] b{color:#fff}
+.zone{border-radius:14px;background:var(--pa);border:1px solid var(--line)}.zone.edge .nd,.zone.hub .nd{flex:1 1 auto}
+.key i{border:2px solid var(--red);border-radius:5px}
+.azwrap{grid-template-columns:minmax(0,1fr)}.azwrap .panel{border-left:0;border-top:1px solid var(--line);background:var(--pa)}
+.tv .kick{border-radius:999px;background:#2c49e8;padding:5px 14px}
+.exp .head{border-bottom:1px solid var(--line)}.exp .cll>div,.ph1 .cll>div{border:0;background:var(--pa);border-radius:16px;padding:18px 20px}
+.pillars{gap:18px}.pil{border:1px solid var(--line);border-radius:16px;padding:20px 22px 10px;box-shadow:var(--sh)}
+.pr{border:1px solid var(--line);border-radius:16px;padding:20px 22px 12px;box-shadow:var(--sh)}.pgrid{gap:18px}
+.stackmap{border:1px solid var(--line);border-radius:20px;padding:4px 26px;box-shadow:var(--sh)}.sr:last-child{border-bottom:0}
+.credsec,.cases,.archs{background:var(--pa)}.credsec .cr{border-radius:20px}
+.writing{background:#0f1a45}.wmore:hover{color:#0f1a45}.contact,footer{background:#0a1130}.contact p,.cl small{color:#b4bfe0}.cl a,.cl button,.cl .nk{border-radius:14px;border-color:#33427d}footer{border-color:#25326a;color:#94a1cc}.cl a:hover,.cl button:hover{border-color:#8ea2ff;transform:translateX(4px)}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.case,.cr,.pil,.pr,.sr,.arch,.tv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}}}
+@keyframes rise{from{translate:0 14px}}
+.sr.hd img{padding:4px;box-sizing:content-box;height:28px}
+@media(max-width:760px){.zone.edge,.zone.hub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.zone.edge .zt,.zone.hub .zt,.zone.edge .nd:last-child,.zone.hub .nd:last-child{grid-column:1/-1}.flow .stack{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.hid img{width:78px}.band{padding-block:44px}.stackmap{padding:4px 18px}.case,.case.big{padding:20px}.impact .imp{padding:14px!important}.imp span{font-size:13px}}
+
+/* ---- polish ---- */
+.ci{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}.ci img{width:44px;height:44px;box-sizing:border-box;padding:8px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 6px #0f1a3a12}
+.hc{display:flex;align-items:center;gap:18px}.hc img{width:128px;background:#fff;border-radius:10px;padding:8px 10px;border:1px solid var(--line)}
+.exp .ph1 .cll>.now{background:radial-gradient(90% 160% at 100% 0,#3653f6,transparent 65%),#0f1a45;color:#fff;border-radius:20px;padding:24px 26px}.now small,.now p{color:#d3dcff!important}.now a{color:#fff;font-weight:600}
+.pillars{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:16px}.pil{display:flex;flex-direction:column;border-radius:20px}.num{font:800 clamp(38px,3.6vw,50px)/1 Bricolage,system-ui,sans-serif;letter-spacing:-.03em;color:var(--red);margin-top:10px}.pil>p{color:var(--ink);font-weight:500;line-height:1.45}.pil h3{font-size:15px;font-family:Inter,sans-serif;font-weight:500;letter-spacing:0;color:var(--mut);margin-top:10px}.pil .rm,.pr .rm{margin-top:auto}
+.case.big{background:radial-gradient(70% 180% at 100% 0,#3653f6aa,transparent 70%),#0f1a45}.case.big h3{font-size:clamp(26px,3vw,36px)}
+.case .rm .tg,.pr .rm .k{display:block;margin:2px 0 8px}.case .rm p,.pr .rm p{margin:0 0 8px}.case .rm .tags,.pr .rm .tags{margin-bottom:10px}
+.pr{border-radius:20px;transition:transform .2s,border-color .2s}.pr:hover,.pil:hover,.ti:hover{transform:translateY(-3px);border-color:var(--red)}.pil,.ti{transition:transform .2s,border-color .2s}.pr h3{margin-top:4px}
+.tl{background:linear-gradient(var(--bg),var(--pa))}
+.tlist{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:34px}
+.yg{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px}.yr{font:800 40px/1 Bricolage,system-ui,sans-serif;letter-spacing:-.03em;color:var(--red);position:sticky;top:84px;align-self:start;padding-top:18px}
+.yc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.ti{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;background:var(--node);border:1px solid var(--line);border-radius:20px;padding:20px 20px 8px;box-shadow:var(--sh)}
+.tlg{width:56px;height:56px;background:#fff;border:1px solid var(--line);border-radius:14px;display:grid;place-items:center}.tlg img{width:40px;height:40px;object-fit:contain}
+.ti h3{font-size:18px;line-height:1.25}.ti{overflow-wrap:anywhere}.ti ul{list-style:disc}.ti:has(details[open]){grid-column:1/-1}.ti .org{font-size:14px;color:var(--mut);margin-top:5px}.ti .when{margin:2px 0 8px;font-size:14px;color:var(--mut)}.ti .cat{color:var(--c);font-weight:600}.ti .tags{margin:6px 0}
+.links a{position:relative}.links a.on{color:var(--ink)}.links a.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px 3px 0 0;background:#3653f6}
+.contact{background:radial-gradient(60% 140% at 0 100%,#2440c4aa,transparent 70%),#0a1130}.contact h2{font-size:clamp(40px,6vw,72px)}
+@media (prefers-reduced-motion:no-preference){.hid,.tagl,.hm,.hero .cta,.impact .imp,.strip li{animation:up .7s cubic-bezier(.2,.7,.2,1) backwards}.tagl{animation-delay:.08s}.hm{animation-delay:.14s}.hero .cta{animation-delay:.2s}.impact .imp{animation-delay:.15s}.strip li{animation-delay:.25s}}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+@media(max-width:1000px){.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.yg{grid-template-columns:minmax(0,1fr);gap:12px}.yr{position:static;padding:0}.yc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.pillars{grid-template-columns:minmax(0,1fr)}.hc{align-items:flex-start;flex-direction:column}.ti{padding:16px 16px 6px;gap:12px}}
 </style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="me" href="#top"><img src="icons/badge.png" alt="AWS Certified Solutions Architect – Associate" width="38" height="41"><span>Mrunal Ugemuge<small>Cloud &amp; DevOps Engineer</small></span></a>
+  <div class="links scroll">
+    <a href="#experience">Experience</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#credentials">Credentials</a><a href="#timeline">Timeline</a><a href="#contact">Contact</a>
+  </div>
+</div></nav>
+<header class="hero" id="top"><div class="wrap">
+  <div class="hgrid">
+    <div>
+      <div class="hid"><img src="icons/badge.png" alt="AWS Certified Solutions Architect – Associate badge" width="96" height="103"><div><h1>Mrunal Ugemuge</h1><p class="role">Cloud &amp; DevOps Engineer</p></div></div>
+      <p class="tagl">I keep production fast, secure, reliable and cheap on AWS and Azure.</p>
+      <p class="hm">2.5+ years of experience · AWS Certified Solutions Architect – Associate · Pune, India</p>
+      <div class="cta"><a class="btn p" href="#contact">Get in touch</a><a class="btn" href="#work">See my work</a><a class="btn" href="https://www.linkedin.com/in/mrunal-ugemuge/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/Mrunal00712" target="_blank" rel="noopener">GitHub</a></div>
+    </div>
+    <div class="impact" id="imp" aria-label="Results"></div>
+  </div>
+  <ul class="strip" aria-label="Core tools"><li><img src="icons/aws.svg" alt=""><span>AWS</span></li><li><img src="icons/azure.svg" alt=""><span>Azure</span></li><li><img src="icons/kubernetes.svg" alt=""><span>Kubernetes</span></li><li><img src="icons/terraform.svg" alt=""><span>Terraform</span></li><li><img src="icons/docker.svg" alt=""><span>Docker</span></li><li><img src="icons/helm.svg" alt=""><span>Helm</span></li><li><img src="icons/jenkins.svg" alt=""><span>Jenkins</span></li><li><img src="icons/gitlab.svg" alt=""><span>GitLab</span></li><li><img src="icons/argocd.svg" alt=""><span>Argo CD</span></li><li><img src="icons/aws-waf.svg" alt=""><span>AWS WAF</span></li><li><img src="icons/prometheus.svg" alt=""><span>Prometheus</span></li><li><img src="icons/grafana.svg" alt=""><span>Grafana</span></li></ul>
+</div></header>
+<section class="band exp" id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <div class="head"><div class="hc"><img src="icons/harrier.png" alt="Harrier logo"><div><div class="co">Harrier Information Systems Pvt. Ltd.</div><div style="color:var(--mut)">Cloud &amp; DevOps Engineer · Pune, India</div></div></div><div class="dt">Aug 2024 – Present</div></div>
+  <div class="ph1">
+    <div><div class="pd">June 2026 – present</div><h3 class="pt">Dedicated client engagement</h3><p>Full time, deployed on the client side.</p></div>
+    <div class="cll"><div class="now"><div class="ci"><img src="icons/az-aks.svg" alt=""><img src="icons/az-sqlmi.svg" alt=""><img src="icons/az-blob.svg" alt=""><img src="icons/az-vm.svg" alt=""></div><b>Financial-services client</b><small>Azure platform · AKS, SQL Managed Instance, Blob Storage, VMs, DR</small><p>Two AKS environments with the databases, storage, VMs and disaster recovery behind them. <a href="#azure-landscape">See the project</a></p></div></div>
+  </div>
+  <div class="ph2">
+    <div><div class="pd">Aug 2024 – June 2026</div><h3 class="pt">Multiple client projects in parallel</h3><p>Ran the DevOps stack for several Harrier clients at once.</p></div>
+    <div class="cll">
+      <div class="w"><div class="ci"><img src="icons/jenkins.svg" alt=""><img src="icons/docker.svg" alt=""><img src="icons/mongodb.svg" alt=""><img src="icons/gitlab.svg" alt=""><img src="icons/apache.svg" alt=""></div><b>DigiCompany</b><small>Compliance product used by banks and financial clients</small><p>End-to-end DevOps for a product deployed inside each client's own environment, so client data never leaves it.</p></div>
+      <div><div class="ci"><img src="icons/db.svg" alt=""></div><b>ERP integration</b><small>SQL / ODBC proof of concept for a client</small><p>Built and demonstrated a CData linked-server proof of concept to the client.</p></div>
+      <div><div class="ci"><img src="icons/aws-ec2.svg" alt=""><img src="icons/aws-eks.svg" alt=""><img src="icons/aws-waf.svg" alt=""><img src="icons/aws-guardduty.svg" alt=""></div><b>AWS cloud operations</b><small>Harrier client environments</small><p>EC2, RDS, EKS, ECS, WAF and GuardDuty, with monitoring, DR drills and cost optimisation.</p></div>
+    </div>
+  </div>
+  <h3 class="wd">What I delivered</h3>
+  <div class="pillars" id="pillars"></div>
+</div></section>
+<section class="band cases" id="work"><div class="wrap">
+  <h2>Work I am proud of</h2>
+  <article class="tv az" id="azure-landscape">
+    <div class="tvh">
+      <div>
+        <span class="kick">Current project · June 2026 – present</span>
+        <h3>Running two AKS environments on a hub-and-spoke Azure network</h3>
+        <p>For a financial-services client I work on the AKS clusters, SQL Managed Instance, Blob Storage, virtual machines and disaster recovery behind production and non-production.</p>
+      </div>
+      
+    </div>
+    <div class="azwrap">
+      <div class="azmap" id="azmap" role="group" aria-label="Azure architecture. Select a component to read what it does.">
+        <div class="zone edge ar"><span class="zt">Outside Azure</span>
+          <button type="button" class="nd " data-n="users" aria-pressed="false"><b>Users</b>Cloudflare DNS</button><button type="button" class="nd " data-n="s3" aria-pressed="false"><b>Amazon S3</b>HTTPS traffic</button><button type="button" class="nd " data-n="vpn" aria-pressed="false"><b>Engineers</b>SSL VPN</button></div>
+        <div class="zone hub ar"><span class="zt">Hub VNet</span>
+          <button type="button" class="nd " data-n="fw" aria-pressed="false"><b>Firewall pair</b>HA, between external and internal load balancers</button><button type="button" class="nd " data-n="bas" aria-pressed="false"><b>Bastion host</b>admin access</button><button type="button" class="nd " data-n="ad" aria-pressed="false"><b>Identity</b>Entra ID + Active Directory</button></div>
+        <div class="spokes">
+          <div class="zone"><span class="zt">Production VNet · peered to hub</span><div class="flow">
+            <div class="stack"><button type="button" class="nd ar" data-n="pgw" aria-pressed="false"><b>App Gateway</b>WAF + load balancer</button><button type="button" class="nd " data-n="pacr" aria-pressed="false"><b>ACR + Key Vault</b>serves AKS, Private Endpoint</button></div>
+            <div class="stack"><button type="button" class="nd me ar" data-n="paks" aria-pressed="false"><b>AKS cluster</b>ingress, APIs, web app, RabbitMQ</button><button type="button" class="nd me" data-n="pvm" aria-pressed="false"><b>App VMs</b>search, licence, OCR</button></div>
+            <div class="stack"><button type="button" class="nd me" data-n="psql" aria-pressed="false"><b>SQL Managed Instance</b>via Private Endpoint</button><button type="button" class="nd " data-n="pmy" aria-pressed="false"><b>Azure MySQL</b>via Private Endpoint</button></div>
+          </div></div>
+          <div class="zone"><span class="zt">Non-production VNet · peered to hub</span><div class="flow">
+            <div class="stack"><button type="button" class="nd ar" data-n="dgw" aria-pressed="false"><b>App Gateway</b>WAF + load balancer</button><button type="button" class="nd " data-n="dacr" aria-pressed="false"><b>ACR + Key Vault</b>serves AKS, Private Endpoint</button></div>
+            <div class="stack"><button type="button" class="nd me ar" data-n="daks" aria-pressed="false"><b>AKS cluster</b>ingress, APIs, web app, RabbitMQ</button><button type="button" class="nd me" data-n="dvm" aria-pressed="false"><b>App VMs</b>search, OCR</button></div>
+            <div class="stack"><button type="button" class="nd " data-n="dsql" aria-pressed="false"><b>Azure SQL Database</b>via Private Endpoint</button><button type="button" class="nd " data-n="dmy" aria-pressed="false"><b>Azure MySQL</b>via Private Endpoint</button></div>
+          </div></div>
+        </div>
+        <div class="zone shared"><span class="zt">Storage, recovery and monitoring</span><div class="row">
+          <button type="button" class="nd me" data-n="blob" aria-pressed="false"><b>Blob Storage</b>object storage</button><button type="button" class="nd me" data-n="dr" aria-pressed="false"><b>DR for VMs</b>disaster recovery</button><button type="button" class="nd " data-n="mon" aria-pressed="false"><b>Monitoring</b>Prometheus, Azure Monitor, App Insights, Log Analytics</button><button type="button" class="nd " data-n="sec" aria-pressed="false"><b>Security and backup</b>Defender, Sentinel, Azure Backup</button></div></div>
+        <div class="key"><i></i><span>Outlined in blue: the services I work on most. Resource names are left out.</span></div>
+      </div>
+      <div class="panel" id="azpanel" aria-live="polite"></div>
+    </div>
+    <details class="rm wide"><summary><span class="o">Read more</span><span class="c">Show less</span></summary><p class="flowp"><b>How traffic flows:</b> users resolve through Cloudflare and enter a hub network with a highly available firewall pair. Traffic then crosses VNet peering to an Application Gateway with WAF, and on to AKS. Databases, registry and secrets are reached only through Private Endpoints.</p><div class="cols">
+      <div><h4>Platform</h4><ul>
+        <li>Terraform for AKS, node pools, networking, ACR, Key Vault and Private Endpoints</li>
+        <li>Helm charts with rolling updates, HPA auto-scaling and namespace RBAC</li>
+        <li>Separate VNets for production and non-production, peered to one hub</li></ul></div>
+      <div><h4>Data, VMs and recovery</h4><ul>
+        <li>Azure SQL Managed Instance and Azure MySQL, reached over Private Endpoints</li>
+        <li>Azure Blob Storage for object data</li>
+        <li>Virtual machines for services outside the cluster, with disaster recovery</li></ul></div>
+      <div><h4>Delivery and monitoring</h4><ul>
+        <li>Azure DevOps pipelines: Trivy image scans, push to ACR, approval gates before production</li>
+        <li>Azure Repos with branch policies and mandatory PR reviews</li>
+        <li>Prometheus, Grafana, Azure Monitor and Application Insights for dashboards and alerts</li></ul></div>
+    </div></details>
+  </article>
+  <div class="cgrid" id="cgrid"></div>
+  <button type="button" class="more" id="cmore">Show all case studies</button>
+</div></section>
+<section class="band" id="skills"><div class="wrap">
+  <h2>My stack, layer by layer</h2>
+  <p class="sub">The AWS, Azure and open-source services I work with, from the edge to observability.</p>
+  <div class="stackmap" id="sk"></div>
+  <div id="skalso" class="also"></div>
+</div></section>
+<section class="band archs" id="architecture"><div class="wrap">
+  <h2>How I run production</h2>
+  <p class="sub">Select any part to see what I did there.</p>
+  <div class="arch">
+    <div class="fig"><svg id="dia" role="group" aria-label="Architecture I build and operate. Select a component to see the work behind it."></svg></div>
+    <div class="panel" aria-live="polite" id="panel"></div>
+  </div>
+</div></section>
 <section class="band" id="projects"><div class="wrap">
   <div class="ph">
-    <div><span class="kick">Projects &amp; labs</span><h2>Built to learn it properly</h2></div>
+    <div><h2>Personal projects</h2></div>
     <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
   </div>
   <article class="tv" id="trip-vault">
@@ -315,13 +425,13 @@ nav .links a:hover{color:var(--ink)}
       <div>
         <span class="kick">Personal build · Serverless on AWS</span>
         <h3>trip-vault — my own private “Drive” on AWS</h3>
-        <p>Instead of paying for Google Drive or another storage plan, I built a secure web app in my own AWS account for confidential documents, trip photos, videos and family memories. Each trip can be shared with family and friends as a viewer or an editor.</p>
+        <p>A secure, serverless replacement for paid cloud storage, built and run in my own AWS account.</p>
         <div class="cta" style="margin-top:16px"><a class="btn p" href="https://d1042k22kbh1jh.cloudfront.net" target="_blank" rel="noopener">Open the live app ↗</a><span style="align-self:center;color:var(--mut);font-size:14px">Private vault: visitors see the sign-in page</span></div>
       </div>
-      <div class="why"><b>Why I built it:</b> to own my data and to run a real product end to end: auth, API, storage, CI/CD, security and cost, all in one account. Multi-GB videos upload straight to S3, and no long-lived AWS keys exist anywhere.</div>
+      
     </div>
     <div class="tvfig"><svg id="tvd" role="img" aria-label="trip-vault architecture: browser to CloudFront and private S3 front end; Cognito sign-in; API Gateway with a Cognito authorizer calling five Lambda functions that use DynamoDB and sign S3 URLs; direct uploads to a private, versioned S3 bucket; Azure DevOps deploying through OIDC to an IAM role."></svg></div>
-    <div class="cols">
+    <details class="rm wide"><summary><span class="o">Read more</span><span class="c">Show less</span></summary><p class="flowp"><b>Why I built it:</b> to own my data and to run a real product end to end: auth, API, storage, CI/CD, security and cost, all in one account. Multi-GB videos upload straight to S3, and no long-lived AWS keys exist anywhere.</p><div class="cols">
       <div><h4>Application</h4><ul>
         <li>React + TypeScript on S3 + CloudFront, private bucket with Origin Access Control</li>
         <li>Cognito sign-in → API Gateway (Cognito authorizer) → 5 Lambda functions (Node.js 22, arm64)</li>
@@ -338,75 +448,36 @@ nav .links a:hover{color:var(--ink)}
         <li>Graviton (arm64) Lambdas for better price-performance</li>
         <li>Next: thumbnails, bulk uploads and infrastructure as code</li></ul>
         <div class="tags" style="margin-top:12px"><span class="tag">S3</span><span class="tag">CloudFront</span><span class="tag">Cognito</span><span class="tag">API Gateway</span><span class="tag">Lambda</span><span class="tag">DynamoDB</span><span class="tag">Azure DevOps</span><span class="tag">OIDC</span></div></div>
-    </div>
+    </div></details>
   </article>
   <div class="pgrid" id="pgrid"></div>
+  <button type="button" class="more" id="pmore"></button>
 </div></section>
-
-<style>
-.writing{background:var(--sl);color:#fff}
-.writing .sub{color:rgba(255,255,255,.85)}
-.wl{margin-top:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
-.wl a{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid rgba(255,255,255,.3);text-decoration:none}
-.wl a:hover .t{text-decoration:underline;text-underline-offset:3px}
-.wl .d{font-size:14px;opacity:.8;white-space:nowrap}
-.wl .t{font:600 19px/1.3 "Source Serif 4",serif}
-.wl .x{display:block;font:14px Inter,sans-serif;opacity:.85;margin-top:4px}
-.wl a[hidden]{display:none}
-.wmore{grid-column:1/-1;justify-self:start;margin-top:18px;min-height:46px;padding:0 20px;font:600 15px Inter,sans-serif;color:#fff;background:transparent;border:2px solid #fff;cursor:pointer}
-.wmore:hover{background:#fff;color:#2e6f8e}
-@media(max-width:760px){.wl{grid-template-columns:minmax(0,1fr)}}
-</style>
+<section class="band credsec" id="credentials"><div class="wrap">
+  <h2>Certified and trained</h2>
+  <div class="creds">
+    <div class="cr"><div class="lg"><img src="icons/badge.png" alt="AWS Certified Solutions Architect – Associate badge"></div><h3>AWS Certified Solutions Architect – Associate</h3><p>Amazon Web Services · Feb 2025 – Feb 2028</p><a href="https://cp.certmetrics.com/amazon/en/public/verify/credential" target="_blank" rel="noopener">Verify with AWS ↗</a><small>ID 894487fd0588431b9f870bd5e4e619af</small></div>
+    <div class="cr"><div class="lg"><img src="icons/redhat.svg" alt="Red Hat logo"></div><h3>Red Hat Linux Automation with Ansible (RH294)</h3><p>Red Hat · Dec 2022</p></div>
+    <div class="cr"><div class="lg"><img src="icons/linuxworld.png" alt="LinuxWorld logo"></div><h3>ARTH 3.0 – 12-month DevOps programme</h3><p>LinuxWorld Informatics · Sep 2022 – Sep 2023</p><a href="certificates/arth-3-0-completion.pdf" target="_blank" rel="noopener">View certificate ↗</a></div>
+    <div class="cr"><div class="lg"><img src="icons/college.png" alt="Shri Ramdeobaba College of Engineering and Management emblem"></div><h3>B.Tech, 2020 – 2024</h3><p>Shri Ramdeobaba College of Engineering and Management, Nagpur</p></div>
+  </div>
+  <details class="rm" id="training-certificates"><summary><span class="o">View all certificates</span><span class="c">Hide certificates</span></summary>
+    <div class="tcl" id="tcl"></div>
+    <h3 class="tch">Other courses</h3><ul class="oth" id="certs"></ul>
+  </details>
+</div></section>
+<section class="band tl" id="timeline"><div class="wrap">
+  <div class="top">
+    <div><h2>Timeline</h2></div>
+    <div class="tlf" id="tlf" role="group" aria-label="Filter timeline"></div>
+  </div>
+  <ol class="tlist" id="tlist"></ol>
+  <button type="button" class="more" id="tmore"></button>
+</div></section>
 <section class="band writing" id="writing"><div class="wrap">
-  <span class="kick">Writing on Medium</span>
   <h2>I write up what broke and how I fixed it</h2>
-  <p class="sub">31 articles since 2022 on DevOps and cloud, data and AI, and programming.</p>
   <div class="wl" id="wl"></div>
 </div></section>
-
-<style>
-.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px;margin-top:24px}
-.sk>div{border-top:3px solid var(--ink);padding:14px 0 22px}
-.sk h3{font-size:18px;margin-bottom:10px}
-.certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
-.cert{background:var(--pa);padding:20px;display:flex;gap:14px;align-items:flex-start}
-.cert svg{flex:none}
-.cert b{display:block;font:700 18px/1.25 "Source Serif 4",serif}
-.cert span{color:var(--mut);font-size:14px}
-.cert span{overflow-wrap:anywhere}.cert .vf{display:flex;width:fit-content;min-height:44px;align-items:center;font-weight:600;font-size:15px;text-underline-offset:3px;text-decoration-color:var(--red)}.cert .vf:hover{color:var(--red)}
-.tch{font-size:26px;margin-top:44px}
-.tcl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin-top:18px}
-.tcl a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:14px 0;border-top:1px solid var(--line);text-decoration:none}
-.tcl b{display:block;font-weight:600;line-height:1.35}.tcl small{color:var(--mut);font-size:14px}
-.tcl .v{font-weight:600;font-size:15px;white-space:nowrap;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--red)}
-.tcl a:hover b,.tcl a:hover .v{color:var(--red)}
-@media(max-width:760px){.tcl{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:900px){.sk,.certs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-@media(max-width:560px){.sk,.certs{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band" id="skills"><div class="wrap">
-  <span class="kick">Toolbox</span>
-  <h2>Skills, certifications and education</h2>
-  <div class="sk" id="sk"></div>
-  <div class="certs" id="certs"></div>
-  <h3 class="tch" id="training-certificates">Training certificates</h3>
-  <p class="sub">LinuxWorld Informatics, under the mentorship of Vimal Daga. Select a certificate to open the PDF.</p>
-  <div class="tcl" id="tcl"></div>
-</div></section>
-
-<style>
-.contact{background:#121212;color:#e9eef0}
-.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
-.contact h2{font-size:clamp(36px,5vw,58px)}
-.contact p{color:#9fb0b8;max-width:46ch}
-.cl{display:grid;gap:10px}
-.cl a,.cl button{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:58px;padding:0 18px;border:1px solid #3a4a52;text-decoration:none;font:600 16px Inter,sans-serif;color:#e9eef0;background:transparent;cursor:pointer;text-align:left}
-.cl a:hover,.cl button:hover{border-color:var(--red)}
-.cl .nk{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:58px;padding:0 18px;border:1px solid #3a4a52;font:600 16px Inter,sans-serif}
-.cl small{font-weight:400;color:#9fb0b8;overflow-wrap:anywhere}
-footer{background:#121212;color:#7d8d94;font-size:14px;border-top:1px solid #2a363c;padding:18px max(5vw,16px)}
-@media(max-width:760px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
-</style>
 <section class="band contact" id="contact"><div class="wrap">
   <div>
     <h2>Let's connect.</h2>
@@ -421,18 +492,18 @@ footer{background:#121212;color:#7d8d94;font-size:14px;border-top:1px solid #2a3
   </div>
 </div></section>
 <footer><div class="wrap">© <span id="yr"></span> Mrunal Ugemuge · Pune, India</div></footer>
-
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 /* icons: files live in the icons/ folder. TI = tool logos shown in tags; SV = cloud service icons shown in the diagrams */
-const TI={'Kubernetes':'kubernetes','Docker':'docker','Docker Hub':'docker','Docker Swarm':'docker','Helm':'helm','Argo CD':'argocd','Flux':'flux.png','Terraform':'terraform','Ansible':'ansible','Jenkins':'jenkins','GitLab':'gitlab','GitHub Actions':'githubactions','SonarQube':'sonarqube','Trivy':'trivy.png','Maven':'maven','Prometheus':'prometheus','Grafana':'grafana','Loki':'loki','Cloudflare':'cloudflare','NGINX':'nginx','Ingress-NGINX':'nginx','Apache':'apache','Python':'python','Bash':'bash','PowerShell':'powershell','MongoDB':'mongodb','MySQL':'mysql','PostgreSQL':'postgresql','Proxmox':'proxmox.png','Linux':'linux','Node.js':'nodejs','Angular':'angular','React':'react','RabbitMQ':'rabbitmq','RabbitMQ Operator':'rabbitmq','Elasticsearch':'elasticsearch','Java':'java','OpenCV':'opencv','Git':'git'};
+const TI={'Kubernetes':'kubernetes','Docker':'docker','Docker Hub':'docker','Docker Swarm':'docker','Helm':'helm','Argo CD':'argocd','Flux':'flux.png','Terraform':'terraform','Ansible':'ansible','Jenkins':'jenkins','GitLab':'gitlab','GitHub Actions':'githubactions','SonarQube':'sonarqube','Trivy':'trivy.png','Maven':'maven','Prometheus':'prometheus','Grafana':'grafana','Loki':'loki','Cloudflare':'cloudflare','NGINX':'nginx','Ingress-NGINX':'nginx','Apache':'apache','Python':'python','Bash':'bash','PowerShell':'powershell','MongoDB':'mongodb','MySQL':'mysql','PostgreSQL':'postgresql','Proxmox':'proxmox.png','Linux':'linux','Node.js':'nodejs','Angular':'angular','React':'react','RabbitMQ':'rabbitmq','RabbitMQ Operator':'rabbitmq','Elasticsearch':'elasticsearch','Java':'java','OpenCV':'opencv','Git':'git','SQL Server':'db','MS SQL Server':'db'};
 const SV={...TI,'Users':'az-users','EC2':'aws-ec2','EKS':'aws-eks','ECS':'aws-ecs','ECR':'aws-ecr','Lambda':'aws-lambda','S3':'aws-s3','RDS':'aws-rds','VPC':'aws-vpc','IAM':'aws-iam','KMS':'aws-kms','Route 53':'aws-route53','CloudFront':'aws-cloudfront','AWS WAF':'aws-waf','ALB / NLB':'aws-elb','Auto Scaling':'aws-asg','CloudFormation':'aws-cfn','CDK':'aws-cdk','GuardDuty':'aws-guardduty','Secrets Manager':'aws-secrets','Cognito':'aws-cognito','API Gateway':'aws-apigw','DynamoDB':'aws-dynamodb','CloudWatch':'aws-cloudwatch',
  'AKS':'az-aks','Application Gateway':'az-agw','Azure WAF':'az-wafp','Container Registry':'az-acr','Key Vault':'az-kv','Virtual Machines':'az-vm','SQL Managed Instance':'az-sqlmi','Azure SQL':'az-sqldb','Azure MySQL':'az-mysql','Azure PostgreSQL':'az-pg','Blob Storage':'az-blob','Azure Monitor':'az-monitor','Application Insights':'az-appi','Log Analytics':'az-law','Defender for Cloud':'az-defender','Sentinel':'az-sentinel','Azure Backup':'az-backup','Azure DevOps':'az-devops','Azure DNS':'az-dns','Load Balancer':'az-lb','Private Endpoints':'az-pe','VNet':'az-vnet','NSG':'az-nsg','Azure Functions':'az-func','App Service':'az-app','Cosmos DB':'az-cosmos','Entra ID':'az-entra'};
 const isrc=f=>'icons/'+(f.includes('.')?f:f+'.svg');
 const img=n=>`<img class="ic" src="${isrc(SV[n])}" alt="" loading="lazy">`;
 const svc=a=>a?`<div class="svc">${a.map(n=>`<span>${img(n)}${esc(n)}</span>`).join('')}</div>`:'';
 const svgIcons=(a,x,y,z)=>{const g=6,w=a.length*z+(a.length-1)*g;return a.map((n,i)=>{const X=x-w/2+i*(z+g);return `<rect x="${X}" y="${y}" width="${z}" height="${z}" rx="3" fill="var(--plate)"/><image href="${isrc(SV[n])}" x="${X}" y="${y}" width="${z}" height="${z}"/>`}).join('')};
+const more=(h,l='Read more')=>`<details class="rm"><summary><span class="o">${l}</span><span class="c">Show less</span></summary>${h}</details>`,ul=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
 const tags=a=>`<div class="tags">${a.map(x=>`<span class="tag">${TI[x]?img(x):''}${esc(x)}</span>`).join('')}</div>`;
 
 /* ---------- architecture diagram ---------- */
@@ -448,31 +519,31 @@ const N=[
  {id:'dr',x:1,y:.84,t:'DR site',s:'failover drills',d:{lab:'Resilience',h:'DR drills that actually get run',b:['Led a DR activity for a financial client: .NET on IIS, ~10 SQL Server databases and an Oracle DB failing over to AWS.','Validated failover and failback; multi-account, multi-region AWS sustaining 99.98% uptime.','Current project: disaster recovery for Azure virtual machines.']}}
 ];
 /* first three appear on the box; all of them appear in the panel */
-const NI={users:['Users'],edge:['Route 53','CloudFront','Cloudflare','Azure DNS'],waf:['AWS WAF','ALB / NLB','Application Gateway','Azure WAF','GuardDuty','IAM','KMS','Secrets Manager','Key Vault','Entra ID','Defender for Cloud','VPC','VNet','NSG','Private Endpoints'],k8s:['EKS','AKS','ECS','EC2','Auto Scaling','Lambda','ECR','Container Registry','Virtual Machines','App Service','Azure Functions'],db:['RDS','SQL Managed Instance','MongoDB','Azure SQL','MySQL','PostgreSQL','Cosmos DB','S3','Blob Storage'],git:['Jenkins','GitLab','Azure DevOps','Docker','Terraform','CloudFormation','CDK','SonarQube','Trivy'],argo:['Azure DevOps','Jenkins','Argo CD','Flux','Helm'],obs:['Prometheus','Grafana','Loki','CloudWatch','Azure Monitor','Application Insights'],dr:['EC2','RDS','Virtual Machines']};
+const NI={users:['Users'],edge:['Route 53','CloudFront','Cloudflare','Azure DNS'],waf:['AWS WAF','ALB / NLB','Application Gateway','Azure WAF','GuardDuty','IAM','KMS','Secrets Manager','Key Vault','Entra ID','Defender for Cloud','VPC','VNet','NSG','Private Endpoints'],k8s:['EKS','AKS','ECS','EC2','Auto Scaling','Lambda','ECR','Container Registry','Virtual Machines','App Service','Azure Functions'],db:['RDS','SQL Server','MongoDB','SQL Managed Instance','Azure SQL','MySQL','PostgreSQL','Cosmos DB','S3','Blob Storage'],git:['Jenkins','GitLab','Azure DevOps','Docker','Terraform','CloudFormation','CDK','SonarQube','Trivy'],argo:['Azure DevOps','Jenkins','Argo CD','Flux','Helm'],obs:['Prometheus','Grafana','Loki','CloudWatch','Azure Monitor','Application Insights'],dr:['EC2','RDS','Virtual Machines']};
 const E=[['users','edge'],['edge','waf'],['waf','k8s'],['k8s','db'],['git','argo'],['argo','k8s'],['k8s','obs',1],['db','dr',1]];
 const svg=document.getElementById('dia'),panel=document.getElementById('panel');
 let sel='k8s';
 function show(id){sel=id;const d=N.find(n=>n.id===id).d;
-  panel.innerHTML=`<span class="lab">${esc(d.lab)}</span><h3>${esc(d.h)}</h3>${svc(NI[id])}<ul>${d.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><span class="hint">Select another component in the diagram to see the work behind it.</span>`;
-  svg.querySelectorAll('g.n').forEach(g=>g.querySelectorAll('rect')[1].setAttribute('stroke',g.dataset.id===id?'#e3120b':'currentColor'));
+  panel.innerHTML=`<span class="lab">${esc(d.lab)}</span><h3>${esc(d.h)}</h3>${svc(NI[id])}${ul(d.b.slice(0,1))}${d.b.length>1?more(ul(d.b.slice(1))):''}`;
+  svg.querySelectorAll('g.n').forEach(g=>g.querySelectorAll('rect')[1].setAttribute('stroke',g.dataset.id===id?'var(--red)':'currentColor'));
   svg.querySelectorAll('g.n').forEach(g=>g.querySelectorAll('rect')[1].setAttribute('stroke-width',g.dataset.id===id?3:1.5));}
 const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight,nar=W<600;
   const bw=nar?W*.3:Math.min(150,(W-24)/5.6),bh=nar?86:98,iz=nar?22:28,fs=nar?11:13;
   const P=n=>nar?{x:W*(n.y<.3?.18:n.y<.6?.5:.82),y:H*(.07+n.x*.86)}:{x:bw/2+12+n.x*(W-bw-24),y:H*(.1+n.y*.78)};
   const col=getComputedStyle(document.body).color;
-  let o=`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2e6f8e"/></marker></defs>`;
+  let o=`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--sl)"/></marker></defs>`;
   // account boundary around waf..db
   const a=P(N[2]),b=P(N[4]);
-  if(!nar){o+=`<rect x="${a.x-bw/2-18}" y="${a.y-bh/2-44}" width="${Math.min(b.x-a.x+bw+36,W-(a.x-bw/2-18)-4)}" height="${bh+70}" rx="6" fill="none" stroke="#2e6f8e" stroke-dasharray="6 5"/><text x="${a.x-bw/2-8}" y="${a.y-bh/2-26}" font-size="12" font-weight="600" fill="#2e6f8e">AWS / Azure · multi-account VPC</text>`;}
+  if(!nar){o+=`<rect x="${a.x-bw/2-18}" y="${a.y-bh/2-44}" width="${Math.min(b.x-a.x+bw+36,W-(a.x-bw/2-18)-4)}" height="${bh+70}" rx="6" fill="none" stroke="var(--sl)" stroke-dasharray="6 5"/><text x="${a.x-bw/2-8}" y="${a.y-bh/2-26}" font-size="12" font-weight="600" fill="var(--sl)">AWS / Azure · multi-account VPC</text>`;}
   E.forEach(([f,t,dash])=>{const p=P(N.find(n=>n.id===f)),q=P(N.find(n=>n.id===t));
     const dx=q.x-p.x,dy=q.y-p.y,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L;
     const off=(Math.abs(ux)*bw/2+Math.abs(uy)*bh/2)+4;
     const x1=p.x+ux*off,y1=p.y+uy*off,x2=q.x-ux*off,y2=q.y-uy*off;
-    o+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#2e6f8e" stroke-width="2" ${dash?'stroke-dasharray="5 5"':''} marker-end="url(#ar)"/>`;
-    if(!dash)o+=`<circle r="4" fill="#e3120b"><animateMotion dur="${2+Math.random()}s" repeatCount="indefinite" path="M${x1} ${y1}L${x2} ${y2}"/></circle>`;});
+    o+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--sl)" stroke-width="2" ${dash?'stroke-dasharray="5 5"':''} marker-end="url(#ar)"/>`;
+    if(!dash)o+=`<circle r="4" fill="var(--red)"><animateMotion dur="${2+Math.random()}s" repeatCount="indefinite" path="M${x1} ${y1}L${x2} ${y2}"/></circle>`;});
   N.forEach(n=>{const p=P(n);
-    o+=`<g class="n" data-id="${n.id}" tabindex="0" role="button" aria-label="${esc(n.t)}"><rect x="${p.x-bw/2+3}" y="${p.y-bh/2+4}" width="${bw}" height="${bh}" fill="#2e6f8e" opacity=".18"/><rect x="${p.x-bw/2}" y="${p.y-bh/2}" width="${bw}" height="${bh}" fill="var(--node)" stroke="currentColor" stroke-width="1.5"/>${svgIcons(NI[n.id].slice(0,3),p.x,p.y-bh/2+7,iz)}
-    <text x="${p.x}" y="${p.y-bh/2+iz+(nar?21:25)}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="${col}">${esc(fit(n.t,bw,fs))}</text><text x="${p.x}" y="${p.y-bh/2+iz+(nar?35:41)}" text-anchor="middle" font-size="${fs-1}" fill="#2e6f8e">${esc(fit(n.s,bw,fs-1))}</text>${n.s2?`<text x="${p.x}" y="${p.y-bh/2+iz+(nar?49:57)}" text-anchor="middle" font-size="${fs-1}" fill="#2e6f8e">${esc(fit(n.s2,bw,fs-1))}</text>`:''}${n.s3?`<text x="${p.x}" y="${p.y+(bh/2)+16}" text-anchor="middle" font-size="${fs-1}" fill="#2e6f8e">+ ${esc(n.s3)}</text>`:''}</g>`;});
+    o+=`<g class="n" data-id="${n.id}" tabindex="0" role="button" aria-label="${esc(n.t)}"><rect x="${p.x-bw/2+3}" y="${p.y-bh/2+4}" width="${bw}" height="${bh}" rx="10" fill="var(--sl)" opacity=".18"/><rect x="${p.x-bw/2}" y="${p.y-bh/2}" width="${bw}" height="${bh}" rx="10" fill="var(--node)" stroke="currentColor" stroke-width="1.5"/>${svgIcons(NI[n.id].slice(0,3),p.x,p.y-bh/2+7,iz)}
+    <text x="${p.x}" y="${p.y-bh/2+iz+(nar?21:25)}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="${col}">${esc(fit(n.t,bw,fs))}</text><text x="${p.x}" y="${p.y-bh/2+iz+(nar?35:41)}" text-anchor="middle" font-size="${fs-1}" fill="var(--sl)">${esc(fit(n.s,bw,fs-1))}</text>${n.s2?`<text x="${p.x}" y="${p.y-bh/2+iz+(nar?49:57)}" text-anchor="middle" font-size="${fs-1}" fill="var(--sl)">${esc(fit(n.s2,bw,fs-1))}</text>`:''}${n.s3?`<text x="${p.x}" y="${p.y+(bh/2)+16}" text-anchor="middle" font-size="${fs-1}" fill="var(--sl)">+ ${esc(n.s3)}</text>`:''}</g>`;});
   svg.innerHTML=o;svg.style.color=col;show(sel);
   if(matchMedia('(prefers-reduced-motion: reduce)').matches&&svg.pauseAnimations)svg.pauseAnimations();};
 function fit(t,w,f){const m=Math.floor((w-10)/(f*.55));return t.length>m+2?t.slice(0,m-1)+'…':t}
@@ -491,7 +562,9 @@ const X=[
  ['Infrastructure as Code &amp; platform',['Provisioned AWS and Azure with <strong>Terraform and CloudFormation</strong>: EC2, EKS, ECS, ECR, RDS, Lambda, VPC, Route 53, AKS, Functions, App Service, ACR, Private Endpoints.','Managed VPC networking, ALB/NLB, NGINX/Apache reverse proxies, CloudFront, and DNS across Route 53, Azure DNS, Cloudflare and GoDaddy.','Migrated an on-prem operations portal to AWS (ECS, ELB, VPC, Route 53); enterprise moves cut hosting cost by <strong>25%</strong>.','Python, Bash and PowerShell automation for provisioning, cluster ops, Azure SQL diagnostics and repo audits.']],
  ['Security, compliance &amp; cost',['IAM least privilege, cross-account access, KMS, Secrets Manager, SSL/TLS and private-endpoint isolation — <strong>40% lower security risk</strong>.','AWS WAF managed and custom rules on ALB against malicious IPs and bots, with <strong>GuardDuty</strong> threat detection; hardened RDS SQL Server.','<strong>15% cloud savings</strong>: Reserved Instances, EBS gp2→gp3, EC2 t2/t3a→t4g Graviton, right-sizing, auto-shutdown of idle and non-prod.','Also: Proxmox virtualisation for internal servers, and a Yahoo Mail → Microsoft 365 migration with minimal downtime.']]
 ];
-document.getElementById('pillars').innerHTML=X.map(([h,b])=>`<div class="pil"><h3>${h}</h3><ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+const XS=[['100+','Dockerized microservices on automated pipelines',['Kubernetes','Argo CD','Helm']],['99.98%','uptime, backed by monitoring and DR drills',['Prometheus','Grafana','CloudWatch']],['25%','lower hosting cost after migrating to AWS',['Terraform','CloudFormation','Ansible']],['40%','lower security risk, plus 15% cloud savings',['AWS WAF','GuardDuty','Key Vault']]];
+const icons=a=>`<div class="ci">${a.map(img).join('')}</div>`;
+document.getElementById('pillars').innerHTML=X.map(([h,b],i)=>`<div class="pil">${icons(XS[i][2])}<strong class="num">${XS[i][0]}</strong><p>${XS[i][1]}</p><h3>${h}</h3>${more(`<ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul>`)}</div>`).join('');
 
 /* ---------- case studies ---------- */
 const C=[
@@ -504,14 +577,16 @@ const C=[
  {tg:'Integration · Nov – Dec 2025',h:'SQL / ODBC integration for an ERP',p:'A client needed their ERP data reachable from SQL Server through a service account.',b:['Built a proof of concept with a CData linked server.','Troubleshot the SQL gateway and fixed ODBC connectivity end to end.','Walked the client through it in a technical demo.'],o:'The CData linked server POC was fully functional in the client demo, with SQL gateway and ODBC issues resolved.',s:['SQL Server','CData','ODBC','ERP']},
  {tg:'DigiCompany · Incident · Dec 2025',h:'MongoDB recovered from a crashed disk with zero data loss',p:'A disk crashed in one client\'s self-hosted environment, leaving a MongoDB 4.2 database on a non-bootable drive.',b:['Pulled raw WiredTiger .wt files from the damaged disk.','Rebuilt a matching MongoDB 4.2 server in Docker, swapped in the data files and verified them with the wt tool.','Upgraded in place from 4.2 to MongoDB 7 LTS and redeployed the stack.'],o:'100% of the data recovered, application back online within the sprint.',s:['MongoDB','WiredTiger','Docker','Bash']}
 ];
-document.getElementById('cgrid').innerHTML=C.map(c=>c.big?`<article class="case big"><div style="display:flex;flex-direction:column;gap:10px"><span class="tg">${c.tg}</span><h3 style="font-size:28px">${c.h}</h3><p>${c.p}</p><a class="rd" href="${c.u}" target="_blank" rel="noopener">Read the full story ↗</a></div><dl>${c.dl.map(([t,d])=>`<div><dt>${t}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl></article>`
- :`<article class="case"><span class="tg">${c.tg}</span><h3>${c.h}</h3><p>${c.p}</p><ul style="margin:0;padding-left:18px;color:var(--mut);font-size:15px">${c.b.map(x=>`<li style="margin-bottom:6px">${esc(x)}</li>`).join('')}</ul><p style="color:var(--ink)"><strong>Outcome:</strong> ${esc(c.o)}</p>${tags(c.s)}</article>`).join('');
+const CI=[['EC2','RDS','SQL Server','Route 53'],['AWS WAF','GuardDuty','IAM','KMS'],['App Service','Azure WAF','Key Vault','Entra ID'],['Jenkins','Docker','MongoDB','Angular'],['GitLab','Jenkins','SonarQube','Docker'],['Terraform','EKS','ECS','RDS'],['SQL Server'],['MongoDB','Docker','Bash']];
+document.getElementById('cgrid').innerHTML=C.map((c,i)=>`<article class="case ${c.big?'big':''}">${icons(CI[i])}<h3>${c.h}</h3><p class="oc">${c.big?'Failed over .NET apps, ~10 SQL Server databases and an Oracle database from physical servers to AWS, for thousands of users.':esc(c.o)}</p>${more(`<span class="tg">${c.tg}</span>`+(c.big?`<dl>${c.dl.map(([t,d])=>`<div><dt>${t}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl><a class="rd" href="${c.u}" target="_blank" rel="noopener">Full story on Medium ↗</a>`:`<p>${c.p}</p>${ul(c.b)}${tags(c.s)}`))}</article>`).join('');
+
+const cm=document.getElementById('cmore'),cs=[...document.querySelectorAll('#cgrid .case')];let call=false;const cshow=()=>{cs.forEach((c,i)=>c.style.display=call||i<5?'':'none');cm.textContent=call?'Show fewer':`Show all ${cs.length} case studies`};cm.addEventListener('click',()=>{call=!call;cshow()});cshow();
 
 /* ---------- projects ---------- */
 const G='https://github.com/Mrunal00712/',M='https://medium.com/@mrunalgugemuge9850/';
 
 /* ---------- timeline ---------- */
-const TC={work:['Work','#e3120b'],learn:['Learning','#2e6f8e'],proj:['Project','#121212'],cert:['Certification','#b7791f'],write:['Writing','#5b7f3a']};
+const TC={work:['Work','var(--red)'],learn:['Learning','var(--sl)'],proj:['Project','var(--ink)'],cert:['Certification','#b7791f'],write:['Writing','#5b7f3a']};
 const LI='https://www.linkedin.com/in/mrunal-ugemuge/',LIP=LI+'details/projects/',LIC=LI+'details/certifications/',LIE=LI+'details/experience/',MD='https://medium.com/@mrunalgugemuge9850';
 const TL=[
  {y:'2026',d:'21 Jun 2026 – now',c:'proj',t:'Azure platform: two AKS environments, SQL Managed Instance and DR',o:'Financial-services client · dedicated engagement through Harrier Information Systems',b:['Run two AKS environments, production and non-production, each in its own VNet behind a shared hub','Azure SQL Managed Instance in production, Azure SQL Database in non-production and Azure MySQL in both, reached over Private Endpoints','Azure Blob Storage, virtual machines for supporting services, and disaster recovery for those VMs','Infrastructure as code with Terraform: AKS, node pools, VNet/NSG, ACR, Key Vault and Private Endpoints','Helm charts for every service, shipped with rolling updates for zero-downtime releases; HPA auto-scaling and namespace-level RBAC','Ingress through Application Gateway with WAF and AGIC; public DNS in Cloudflare','Azure DevOps pipelines build, scan images with Trivy, push to ACR and promote to production with approval gates','Azure Repos with branch policies, mandatory PR approvals and no policy bypass','Prometheus and Grafana dashboards and alerting with Azure Monitor and Application Insights to catch issues early and cut MTTR'],s:['AKS','SQL Managed Instance','Blob Storage','Azure VMs','DR','Terraform','Helm','Azure DevOps','ACR','App Gateway + AGIC','Key Vault','Prometheus','Grafana','Trivy'],p:[['Architecture','#azure-landscape'],['Listed on LinkedIn',LIE]]},
@@ -542,12 +617,15 @@ const TL=[
 const TF=[['all','All'],['work','Work'],['proj','Projects'],['learn','Learning'],['cert','Certifications'],['write','Writing']];
 const tlist=document.getElementById('tlist'),tlf=document.getElementById('tlf');
 const plink=([l,u])=>`<a href="${u}" ${u[0]==='#'?'':'target="_blank" rel="noopener"'}>${esc(l)}${u[0]==='#'?' ↓':' ↗'}</a>`;
-const renderTL=f=>{let last='',o='';TL.forEach(e=>{if(f!=='all'&&e.c!==f)return;if(e.y!==last){o+=`<li class="yr">${e.y}</li>`;last=e.y}
-  const [cn,cc]=TC[e.c];
-  o+=`<li class="ti" style="--c:${cc}"><div class="when">${esc(e.d)}</div><div class="box"><span class="cat">${cn}</span><h3>${esc(e.t)}</h3>${e.o?`<div class="org">${esc(e.o)}</div>`:''}${e.b.length?`<ul>${e.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${e.s?`<div style="margin-top:8px">${tags(e.s)}</div>`:''}${e.p?`<div class="acts"><span class="pf">Proof:</span>${e.p.map(plink).join('')}</div>`:''}</div></li>`;});
-  tlist.innerHTML=o;};
+let tf='all',tall=false;const tm=document.getElementById('tmore');
+/* logo per entry: first match on title and organisation wins */
+const TLI=[[/AWS Certified/,'badge.png'],[/Red Hat/,'redhat.svg'],[/B\.Tech/,'college.png'],[/ARTH 3\.0 –/,'linuxworld.png'],[/· Medium$|write/,'medium.svg'],[/^Cloud & DevOps Engineer/,'harrier.png'],[/Azure platform/,'az-aks.svg'],[/zero trust/,'az-wafp.svg'],[/trip-vault/,'aws-s3.svg'],[/GitLab/,'gitlab.svg'],[/MongoDB/,'mongodb.svg'],[/ODBC/,'db.svg'],[/DigiCompany/,'jenkins.svg'],[/WAF/,'aws-waf.svg'],[/Docker/,'docker.svg'],[/./,'aws.svg']];
+const tlogo=e=>{const k=e.t+' · '+e.o;return 'icons/'+(e.c==='write'?'medium.svg':TLI.find(([x])=>x.test(k))[1])};
+const renderTL=f=>{const L=TL.filter(e=>f==='all'||e.c===f),V=tall?L:L.slice(0,6);tm.hidden=L.length<=6;tm.textContent=tall?'Show fewer':`Show all ${L.length} entries`;
+  tlist.innerHTML=[...new Set(V.map(e=>e.y))].map(y=>`<li class="yg"><div class="yr">${y}</div><div class="yc">${V.filter(e=>e.y===y).map(e=>`<div class="ti" style="--c:${TC[e.c][1]}"><div class="tlg"><img src="${tlogo(e)}" alt=""></div><div class="box"><h3>${esc(e.t)}</h3><div class="org">${esc(e.o)}</div>${more(`<p class="when"><span class="cat">${TC[e.c][0]}</span> · ${esc(e.d)}</p>`+(e.b.length?ul(e.b):'')+(e.s?tags(e.s):'')+(e.p?`<div class="acts"><span class="pf">Proof:</span>${e.p.map(plink).join('')}</div>`:''))}</div></div>`).join('')}</div></li>`).join('');};
 tlf.innerHTML=TF.map(([v,l],i)=>`<button type="button" data-f="${v}" aria-pressed="${!i}">${l}</button>`).join('');
-tlf.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tlf.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderTL(b.dataset.f)});
+tlf.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tlf.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));tf=b.dataset.f;tall=false;renderTL(tf)});
+tm.addEventListener('click',()=>{tall=!tall;renderTL(tf)});
 renderTL('all');
 
 const PR=[
@@ -564,9 +642,12 @@ const PR=[
 ];
 const F=[['all','All'],['k8s','Kubernetes'],['cicd','CI/CD'],['aws','AWS'],['obs','Observability']];
 const pg=document.getElementById('pgrid'),fl=document.getElementById('filters');
-pg.innerHTML=PR.map(p=>`<article class="pr" data-c="${p.c}"><span class="k">${p.k}</span><h3>${p.t}</h3><p>${p.d}</p>${tags(p.s)}<a href="${p.u}" target="_blank" rel="noopener">${esc(p.l)} ↗</a></article>`).join('');
+pg.innerHTML=PR.map(p=>`<article class="pr" data-c="${p.c}">${icons(p.s.filter(x=>TI[x]).length?p.s.filter(x=>TI[x]).slice(0,4):['AWS WAF','EC2'])}<h3>${p.t}</h3>${more(`<span class="k">${p.k}</span><p>${p.d}</p>${tags(p.s)}`)}<a href="${p.u}" target="_blank" rel="noopener">${p.u.startsWith(G)?'Code on GitHub':'Read the write-up'} ↗</a></article>`).join('');
 fl.innerHTML=F.map(([v,l],i)=>`<button type="button" data-f="${v}" aria-pressed="${!i}">${l}</button>`).join('');
-fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;pg.querySelectorAll('.pr').forEach(c=>c.style.display=f==='all'||c.dataset.c===f?'':'none')});
+fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));pf=b.dataset.f;pall=false;pshow()});
+let pf='all',pall=false;const pm=document.getElementById('pmore');
+const pshow=()=>{let n=0;pg.querySelectorAll('.pr').forEach(c=>{const ok=pf==='all'||c.dataset.c===pf;if(ok)n++;c.style.display=ok&&(pall||n<=3)?'':'none'});pm.hidden=n<=3;pm.textContent=pall?'Show fewer':`Show all ${n} projects`};
+pm.addEventListener('click',()=>{pall=!pall;pshow()});pshow();
 
 /* ---------- writing ---------- */
 const W=[
@@ -579,124 +660,4 @@ const W=[
  ['Sep 2023','How NLP Empowers Multinational Companies','data','how-natural-language-processing-nlp-empowers-multi-national-companies-mncs-to-shine-in-the-2162f8fe9c42'],
  ['Sep 2023','How AI/ML Is Propelling Multinational Corporations','data','how-ai-ml-is-propelling-multinational-corporations-to-the-pinnacle-of-success-7c55e5914255'],
  ['Sep 2023','Mastering Image Manipulation with Python and OpenCV','data','mastering-image-manipulation-combining-and-swapping-with-python-and-opencv-a52364460b59'],
- ['Sep 2023','Artistic Adventures in Code: Visual Masterpieces with NumPy','data','artistic-adventures-in-code-creating-visual-masterpieces-with-numpy-566d3a875d22'],
- ['Sep 2023','Live Streaming Video Chat','data','live-streaming-video-chat-532eae686cd7'],
- ['Sep 2023','Live Video Stream with Real-Time Face Detection and Blurring','data','live-video-stream-with-real-time-face-detection-and-blurring-c4c618be4af4'],
- ['Sep 2023','Unleashing the Power of OpenShift: Industry Use Cases','ops','unleashing-the-power-of-openshift-industry-use-cases-and-how-it-works-73ff3295f93f'],
- ['Sep 2023','A Step-by-Step Guide to WordPress on AWS with RDS','ops','a-step-by-step-guide-to-setting-up-wordpress-on-aws-with-rds-274fdc33061b'],
- ['Sep 2023','Automating Docker Container Deployment with Ansible','ops','automating-docker-container-deployment-with-ansible-b248777922ae'],
- ['Sep 2023','Automating Success: How Industries Solve Challenges with Ansible','ops','automating-success-how-industries-are-solving-challenges-with-ansible-723f31e90885'],
- ['Sep 2023','Docker-in-Docker: Running Containers Inside Containers','ops','docker-in-docker-dind-running-containers-inside-containers-ef0ca0f1c92f'],
- ['Sep 2023','Fun Linux Commands: A Playful Exploration','ops','fun-linux-commands-a-playful-exploration-ac4870711fe5'],
- ['Sep 2023','Exploring Zenity: Linux Dialog Boxes','ops','exploring-zenity-a-users-guide-to-linux-dialog-boxes-cd3342c1fe83'],
- ['Sep 2023','Exploring C++ for Server-Side Web Development','code','exploring-c-for-server-side-web-development-4599454d98a1'],
- ['Sep 2023','A Multi-Technology Python Menu-Based Program','code','creating-a-multi-technology-python-menu-based-program-a-showcase-of-integration-e5fac5b7b9e1'],
- ['Sep 2023','Arth 3.0 task','code','arth-3-0-task-f94f219b8840'],
- ['Sep 2023','Railway Reservation System','code','railway-reservation-system-31b4f53f4be3'],
- ['Aug 2023','Prometheus: Having an Eye on Devices','ops','prometheus-having-an-eye-on-devices-a809437d5b86'],
- ['Jul 2023','Integration of Maven with Jenkins','ops','integration-of-maven-with-jenkins-faa413f7002a'],
- ['Jun 2023','Nothing in Between, I Am So Fast: Apache Kafka','ops','it-is-more-like-nothing-in-between-i-am-so-fast-apache-kafka-900bf4208eaf'],
- ['May 2023','The Power of Containerization Technology: Kubernetes','ops','the-power-of-containerization-technology-kubernetes-e37bf0b5bcce'],
- ['Mar 2023','Launching EC2 and Attaching EBS with the AWS CLI','ops','launching-ec2-instance-and-connecting-the-ebs-volume-using-aws-cli-bbe7da184549'],
- ['Feb 2023','How a Premium Car Manufacturer Uses AWS','ops','how-one-of-the-leading-manufacturers-of-premium-cars-company-uses-aws-7e9722a3068b'],
- ['Nov 2022','Microservices','code','microservices-6f0d17d38417'],
- ['Oct 2022','Deep Dive on JVM','code','deep-dive-on-jvm-d5c1d4ecd41d']
-];
-const WT={ops:'DevOps & Cloud',data:'Data & AI',code:'Programming'};
-const wl=document.getElementById('wl');
-const wrow=([d,t,c,s],i)=>`<a href="${M+s}" target="_blank" rel="noopener" ${i>=6?'data-more hidden':''}><span class="d">${d}</span><span><span class="t">${esc(t)}</span><span class="x">${WT[c]}</span></span></a>`;
-wl.innerHTML=W.map(wrow).join('')+`<button type="button" id="wmore" class="wmore">Show all ${W.length} articles</button>`;
-document.getElementById('wmore').addEventListener('click',e=>{const open=e.target.dataset.open==='1';wl.querySelectorAll('[data-more]').forEach(a=>a.hidden=open);e.target.dataset.open=open?'0':'1';e.target.textContent=open?`Show all ${W.length} articles`:'Show fewer';});
-
-/* ---------- skills & certs ---------- */
-const S=[
- ['AWS',['EC2','EKS','ECS','ECR','Lambda','S3','RDS','VPC','IAM','KMS','Route 53','CloudFront','WAF','GuardDuty','Secrets Manager','ALB/NLB','Auto Scaling','CloudFormation','CDK']],
- ['Azure',['AKS','App Service','Application Gateway WAF','AGIC','ACR','Private Endpoints','VNet / NSG','Azure DNS zones','Key Vault','Entra ID','Cosmos DB','Blob Storage','Defender for Cloud','Bastion','Functions','Azure SQL','SQL Managed Instance','Virtual Machines']],
- ['Kubernetes & GitOps',['Kubernetes','Docker','Helm','Argo CD','Flux','Rolling updates','Docker Swarm','RabbitMQ Operator']],
- ['IaC, CI/CD & DevSecOps',['Terraform','Ansible','Jenkins','Azure Pipelines','GitHub Actions','GitLab','SonarQube','Trivy','Gitleaks','Maven']],
- ['Observability & ops',['Prometheus','Grafana','Loki','CloudWatch','Application Insights','Azure Monitor','Incident response','RCA','DR drills']],
- ['DNS, CDN & web',['Route 53','Azure DNS','Cloudflare','GoDaddy','CloudFront','NGINX','Apache','SSL/TLS']],
- ['Scripting, data & OS',['Python','Bash','PowerShell','MongoDB','MySQL','PostgreSQL','MS SQL Server','Proxmox','Linux','Windows Server']]
-];
-document.getElementById('sk').innerHTML=S.map(([h,t])=>`<div><h3>${h}</h3>${tags(t)}</div>`).join('');
-const badge=c=>`<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 2l17 9v22l-17 9-17-9V11z" fill="${c}"/><path d="M15 22l5 5 9-10" stroke="#fff" stroke-width="3" fill="none"/></svg>`;
-window.badgeSvg=badge('#e3120b');
-/* AWS badge: save the image from Credly as certificates/aws-saa-badge.png */
-const CE=[['#e3120b','AWS Certified Solutions Architect – Associate','Amazon Web Services · Feb 2025 – Feb 2028 · ID 894487fd0588431b9f870bd5e4e619af','https://cp.certmetrics.com/amazon/en/public/verify/credential'],['#e3120b','Red Hat Enterprise Linux Automation with Ansible (RH294)','Red Hat · Dec 2022'],['#2e6f8e','AWS Cloud Solutions Architect Specialization','Coursera · Apr 2023'],['#2e6f8e','AWS Cloud Enablement Training','LinuxWorld Informatics · Mar 2023'],['#2e6f8e','PCAP: Programming Essentials in Python','Cisco · Jul 2023'],['#2e6f8e','ARTH 3.0 – The School of Technologies','LinuxWorld Informatics · Sep 2022 – Sep 2023'],['#4d5a60','Object Oriented Programming in Java','Coursera · Nov 2022'],['#4d5a60','Product Design, Prototyping and Testing','edX verified · Nov 2022'],['#121212','B.Tech, 2020 – 2024','Shri Ramdeobaba College of Engineering and Management, Nagpur']];
-document.getElementById('certs').innerHTML=CE.map(([c,b,s,u])=>`<div class="cert">${u?`<img class="hb" src="certificates/aws-saa-badge.png" alt="" onerror="this.outerHTML=badgeSvg">`:badge(c)}<div><b>${b}</b><span>${s}</span>${u?`<a class="vf" href="${u}" target="_blank" rel="noopener">Verify with AWS ↗</a><span>Enter the ID above on the AWS page</span>`:''}</div></div>`).join('');
-
-
-/* ---------- training certificates: PDFs live in the certificates/ folder next to this file.
-   To add one, put the PDF there and add a line: [file name without .pdf, title, date, certificate no] */
-const TR=[
- ["arth-3-0-completion", "ARTH 3.0 – 12-month programme, completion certificate", "Sep 2022 – Sep 2023", "ARTH-2023-1329"],
- ["aws-solutions-architect-program", "AWS Solutions Architect (CSA) Program", "May 2023 · 95 hours", "#13-2023-9381"],
- ["container-specialisation", "Specialisation in Container Program", "Apr 2023 · 6 months", "#13-2023-9323"],
- ["terraform", "Managing Infrastructure using Terraform", "Feb 2023 · 24 hours", "#13-2023-9091"],
- ["jenkins-ci-cd", "Mastering Jenkins – CI/CD using Pipelines", "Jan 2023 · 28 hours", "#13-2023-9062"],
- ["gitlab-ci-cd", "GitLab – CI/CD Pipeline Training", "Apr 2023 · 19 hours", "#13-2023-9149"],
- ["prometheus-grafana", "Monitoring & Data Visualization using Prometheus & Grafana", "May 2023 · 24 hours", "#13-2023-9178"],
- ["industry-relevant-aws", "Industry Relevant AWS Training", "May 2023 · 16 hours", "#13-2023-9265"],
- ["bash-shell-scripting", "Complete Bash Shell Scripting with Real Use Cases", "Jan 2023 · 16 hours", "#13-2023-9294"],
- ["git-github", "Mastering Git & GitHub Program", "Jan 2023 · 16 hours", "#13-2023-9236"],
- ["mongodb-nosql", "MongoDB – NoSQL Training", "Apr 2023 · 24 hours", "#13-2023-9207"],
- ["mysql-basic", "MySQL Database – Basic Training", "Mar 2023 · 12 hours", "#13-2023-9120"],
- ["data-science-specialization", "Specialization in Data Science Program", "Apr 2023 · 6 months", "#13-2023-9352"]
-];
-document.getElementById('tcl').innerHTML=TR.map(([f,t,d,i])=>`<a href="certificates/${f}.pdf" target="_blank" rel="noopener"><span><b>${esc(t)}</b><small>${esc(d)} · No. ${esc(i)}</small></span><span class="v">View ↗</span></a>`).join('');
-
-/* ---------- trip-vault diagram ---------- */
-const TV={browser:['Browser','React + TS'],cf:['CloudFront','OAC'],s3f:['S3 front end','private'],cog:['Cognito','user pool'],api:['API Gateway','Cognito authorizer'],lam:['Lambda ×5','Node 22 · arm64'],ddb:['DynamoDB','single table'],s3t:['S3 trip files','private · versioned'],ado:['Azure DevOps','OIDC → IAM role']};
-const TVW={browser:[.08,.48],cf:[.3,.2],s3f:[.52,.2],cog:[.3,.8],api:[.52,.48],lam:[.74,.48],ddb:[.92,.48],s3t:[.74,.82],ado:[.92,.2]};
-const TVN={browser:[.5,.065],cf:[.18,.2],s3f:[.18,.36],cog:[.82,.2],api:[.5,.36],lam:[.5,.54],ddb:[.82,.54],s3t:[.18,.7],ado:[.5,.9]};
-const TVE=[['browser','cf','HTTPS'],['cf','s3f','OAC'],['browser','cog','1 · sign in'],['browser','api','2 · API call + JWT'],['api','lam',''],['lam','ddb',''],['lam','s3t','signs URLs',1],['browser','s3t','3 · pre-signed upload / download'],['ado','s3f','s3 sync + invalidate',1],['ado','lam','UpdateFunctionCode',1]];
-const TVI={browser:['React'],cf:['CloudFront'],s3f:['S3'],cog:['Cognito'],api:['API Gateway'],lam:['Lambda'],ddb:['DynamoDB'],s3t:['S3'],ado:['Azure DevOps','IAM']};
-const tvs=document.getElementById('tvd');
-const tvdraw=()=>{const W=tvs.clientWidth,H=tvs.clientHeight,nar=W<600,pos=nar?TVN:TVW;
-  const bw=nar?W*.3:Math.min(140,(W-24)/7),bh=82,col=getComputedStyle(document.body).color;
-  const P=k=>({x:pos[k][0]*W,y:pos[k][1]*H});
-  let o=`<defs><marker id="tva" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2e6f8e"/></marker></defs>`,lab='';
-  TVE.forEach(([f,t,l,d])=>{const p=P(f),q=P(t);let x1=p.x,y1=p.y,x2=q.x,y2=q.y;
-    const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,sx=(bw/2+4)/Math.abs(ux||1e-9),sy=(bh/2+4)/Math.abs(uy||1e-9),off=Math.min(sx,sy);
-    x1+=ux*off;y1+=uy*off;x2-=ux*off;y2-=uy*off;
-    o+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#2e6f8e" stroke-width="2" ${d?'stroke-dasharray="5 5"':''} marker-end="url(#tva)"/>`;
-    if(l&&!nar){const mx=(x1+x2)/2,my=(y1+y2)/2,tw=l.length*6.2+10;lab+=`<rect x="${mx-tw/2}" y="${my-9}" width="${tw}" height="18" fill="var(--bg)"/><text x="${mx}" y="${my+4}" text-anchor="middle" font-size="11" fill="#2e6f8e">${esc(l)}</text>`;}});
-  Object.keys(TV).forEach(k=>{const p=P(k),[t,s]=TV[k],hl=k==='ado';
-    o+=`<rect x="${p.x-bw/2+3}" y="${p.y-bh/2+4}" width="${bw}" height="${bh}" fill="#2e6f8e" opacity=".18"/><rect x="${p.x-bw/2}" y="${p.y-bh/2}" width="${bw}" height="${bh}" fill="var(--node)" stroke="${hl?'#e3120b':col}" stroke-width="${hl?2.5:1.5}"/>${svgIcons(TVI[k],p.x,p.y-bh/2+7,30)}<text x="${p.x}" y="${p.y+13}" text-anchor="middle" font-size="13" font-weight="600" fill="${col}">${esc(fit(t,bw,13))}</text><text x="${p.x}" y="${p.y+30}" text-anchor="middle" font-size="11" fill="#2e6f8e">${esc(fit(s,bw,11))}</text>`;});
-  tvs.innerHTML=o+lab;};
-const tvro=new ResizeObserver(tvdraw);tvro.observe(tvs);
-/* ---------- current Azure project ---------- */
-const AZ={
- users:['Entry point','Users arrive through Cloudflare',['Cloudflare resolves public DNS and sends application traffic to the external load balancer in the hub.']],
- s3:['Entry point','Amazon S3 over HTTPS',['HTTPS traffic between Amazon S3 and the platform enters through the same external load balancer and firewall pair.']],
- vpn:['Admin access','Engineers connect over SSL VPN',['RDP and SSH traffic goes through the VPN and firewall to the bastion host, never straight to a workload.']],
- fw:['Hub network','A highly available firewall pair',['Primary and secondary firewall VMs sit between an external and an internal load balancer.','The internal load balancer passes inspected traffic on to the production and non-production networks.']],
- bas:['Hub network','One controlled way in for admins',['The bastion host has its own subnet in the hub and reaches both environments.']],
- ad:['Hub network','Single sign-on',['Entra ID and Active Directory are kept in sync, giving both environments one identity source.']],
- gw:['Ingress','Application Gateway with WAF',['Load balances and filters web traffic before it reaches the AKS ingress controller.','Each environment has its own gateway in a dedicated subnet.']],
- acr:['Supply chain','Container Registry and Key Vault',['Images are scanned with Trivy before they are pushed to the registry.','AKS reaches both services through Private Endpoints.']],
- aks:['Compute','AKS in two environments',['Production and non-production clusters each run in their own subnet and VNet.','They host the web app, APIs, a rule service and RabbitMQ behind an ingress controller, with pod auto-scaling.','Releases ship as Helm charts with rolling updates.']],
- vm:['Compute','Virtual machines beside the cluster',['Elasticsearch and OCR workers run on VMs in a separate application subnet; production also has a licence server.','I also work on disaster recovery for the VMs.']],
- psql:['Data','Azure SQL Managed Instance',['Production SQL Server workloads run on Managed Instance in a dedicated subnet.','AKS connects through a Private Endpoint.']],
- dsql:['Data','Azure SQL Database',['Non-production uses Azure SQL Database, where production uses Managed Instance.','AKS connects through a Private Endpoint.']],
- my:['Data','Azure Database for MySQL',['Each environment has its own MySQL database in a separate subnet, reached through a Private Endpoint.']],
- blob:['Storage','Azure Blob Storage',['Object storage I work with as part of the platform.']],
- dr:['Resilience','Disaster recovery for VMs',['I work on disaster recovery for the virtual machines behind the platform.','This builds on earlier work leading a DR failover for a financial client on AWS.']],
- mon:['Observability','Metrics, logs and traces',['Prometheus, Azure Monitor, Application Insights and Log Analytics cover both environments, with Grafana dashboards and alerts.']],
- sec:['Security','Protection and backup',['Microsoft Defender for Cloud, Microsoft Sentinel and Azure Backup cover the platform.']]};
-const AZI={users:['Users','Cloudflare'],s3:['S3'],vpn:['Users'],fw:['Virtual Machines','Load Balancer'],bas:['Virtual Machines'],ad:['Entra ID','Virtual Machines'],gw:['Application Gateway','Azure WAF'],acr:['Container Registry','Key Vault','Private Endpoints'],aks:['AKS','Helm','RabbitMQ'],vm:['Virtual Machines','Elasticsearch'],psql:['SQL Managed Instance','Private Endpoints'],dsql:['Azure SQL','Private Endpoints'],my:['Azure MySQL','Private Endpoints'],blob:['Blob Storage'],dr:['Virtual Machines'],mon:['Prometheus','Grafana','Azure Monitor','Application Insights','Log Analytics'],sec:['Defender for Cloud','Sentinel','Azure Backup']};
-const azm=document.getElementById('azmap'),azp=document.getElementById('azpanel');
-const azshow=k=>{const [l,h,b]=AZ[k]||AZ[k.slice(1)],env=AZ[k]&&k!=='psql'&&k!=='dsql'?'':k[0]==='p'?' · production':' · non-production';
-  azp.innerHTML=`<span class="lab">${l}${env}</span><h3>${esc(h)}</h3>${svc(AZI[k]||AZI[k.slice(1)])}<ul>${b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><span class="hint">Select another component to read what it does.</span>`;
-  azm.querySelectorAll('.nd').forEach(x=>x.setAttribute('aria-pressed',x.dataset.n===k));};
-azm.querySelectorAll('.nd').forEach(b=>b.insertAdjacentHTML('afterbegin',`<span class="ics">${(AZI[b.dataset.n]||AZI[b.dataset.n.slice(1)]).filter(x=>x!=='Private Endpoints'||b.dataset.n.length<3).map(img).join('')}</span>`));
-azm.addEventListener('click',e=>{const b=e.target.closest('.nd');if(!b)return;azshow(b.dataset.n);if(matchMedia('(max-width:1100px)').matches)azp.scrollIntoView({block:'center'})});
-azshow('paks');
-
-/* ---------- contact ---------- */
-document.getElementById('mail').addEventListener('click',async()=>{const t=document.getElementById('mailt');try{await navigator.clipboard.writeText('mrunalugemuge@gmail.com');t.textContent='Copied to clipboard'}catch(e){t.textContent='mrunalugemuge@gmail.com'}setTimeout(()=>t.textContent='mrunalugemuge@gmail.com · click to copy',2500)});
-document.getElementById('yr').textContent=new Date().getFullYear();
-}
-</script>
-</body>
-</html>
+ ['Sep 2023','Artistic Adventures in Code: Visual Masterpieces with NumPy','data','artist
